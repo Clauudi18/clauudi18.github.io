@@ -2,23 +2,28 @@
   "items": [
     {
       "title": "Personal Shopper",
-      "description": "One-to-one shopping sessions built around your body, your budget, and the life you actually lead — not a trend list."
+      "description": "One-to-one shopping sessions built around your body, your budget, and the life you actually lead — not a trend list.",
+      "image": "/images/uploads/IMG_1418.jpeg"
     },
     {
       "title": "Wardrobe Edit",
-      "description": "A full closet reset: what to keep, what to let go, and what's genuinely missing, so every piece earns its place."
+      "description": "A full closet reset: what to keep, what to let go, and what's genuinely missing, so every piece earns its place.",
+      "image": "/images/uploads/IMG_1414.jpeg"
     },
     {
       "title": "Body Morphology Study",
-      "description": "A guided analysis of your shape and proportions, turned into practical rules you can use for every future purchase."
+      "description": "A guided analysis of your shape and proportions, turned into practical rules you can use for every future purchase.",
+      "image": "/images/uploads/IMG_1423.jpeg"
     },
     {
       "title": "Event Styling",
-      "description": "From weddings to work galas — a look built for the occasion, the venue, and how you want to feel walking in."
+      "description": "From weddings to work galas — a look built for the occasion, the venue, and how you want to feel walking in.",
+      "image": "/images/uploads/IMG_1420.jpeg"
     },
     {
       "title": "Shooting Stylist",
-      "description": "On-set styling for editorial, campaign, or personal shoots — concept, garments, fittings, and continuity on the day."
+      "description": "On-set styling for editorial, campaign, or personal shoots — concept, garments, fittings, and continuity on the day.",
+      "image": "/images/uploads/IMG_3758.jpeg"
     }
   ]
 }
