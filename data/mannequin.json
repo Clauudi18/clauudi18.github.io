@@ -9,7 +9,7 @@
       "pdfs": [
         {
           "label": "",
-          "file": "",
+          "file": "/images/uploads/False Reverie web.pdf",
           "link": ""
         }
       ]
@@ -20,7 +20,13 @@
       "images": [
         "images/placeholders/work-2.svg"
       ],
-      "pdfs": []
+      "pdfs": [
+        {
+          "label": "",
+          "file": "/images/uploads/Inherited submission.pdf",
+          "link": ""
+        }
+      ]
     },
     {
       "title": "Shattered Silence",
@@ -29,7 +35,7 @@
       "pdfs": [
         {
           "label": "",
-          "file": "",
+          "file": "/images/uploads/Shattered Silence Edito.pdf",
           "link": ""
         }
       ]
@@ -39,22 +45,6 @@
       "description": "A fashion design project developed as part of my Fashion Styling course, consisting of three looks: womenswear, menswear and childrenswear. Each design includes at least three garments and accessories, combining two 2024/2025 fashion trends: intense colours and the emerging survival trend.\n\nI deliberately chose these contrasting trends to challenge myself to bring two very different aesthetics together: the survival trend, characterised by earthy and neutral tones, and the bold, vibrant colours trend. The aim was to create three distinctive designs that successfully merge both influences into a cohesive concept.",
       "images": [
         "images/placeholders/work-4.svg"
-      ],
-      "pdfs": []
-    },
-    {
-      "title": "Capsule Collection Sketches",
-      "description": "Technical drawings and garment specs from an early-stage capsule collection.",
-      "images": [
-        "images/placeholders/work-5.svg"
-      ],
-      "pdfs": []
-    },
-    {
-      "title": "Client Wardrobe Edit",
-      "description": "Before-and-after from a full wardrobe edit and reorganisation.",
-      "images": [
-        "images/placeholders/work-6.svg"
       ],
       "pdfs": []
     }
