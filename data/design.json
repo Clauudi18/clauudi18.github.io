@@ -12,13 +12,13 @@
   },
   "home": {
     "bg": "",
-    "tagline_bg": "#ffd4e6",
+    "tagline_bg": "#ffe4ea",
     "tagline_text": "",
     "card_titles": ""
   },
   "about": {
     "bg": "",
-    "block_bg": "",
+    "block_bg": "#ffebf0",
     "title": "",
     "text": "",
     "quote": "",
