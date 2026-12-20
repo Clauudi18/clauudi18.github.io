@@ -5,7 +5,9 @@
     {
       "title": "False Reverie",
       "description": "False Reverie was developed as my final project for the Fashion Styling and Fashion Design course at the Accademia di Belle Arti di Brera in Milan, under the mentorship of fashion designer Francesca Liberatore.\n\nThe project explores the thin line between dreams and reality, drawing inspiration from vivid dreams that feel so real they become difficult to distinguish from reality, blurring the boundaries between what is experienced and what is imagined.",
-      "images": [],
+      "images": [
+        "/images/uploads/22677.jpeg"
+      ],
       "pdfs": [
         {
           "label": "",
@@ -18,7 +20,7 @@
       "title": "Inherited Submission",
       "description": "This is an independent project exploring the historical and ongoing subordination of women and how they continue to be treated as an inferior gender. Through fashion, the collection aims to expose the inequalities, expectations and struggles women face, particularly those that have been normalised and disguised as an ordinary part of everyday life.",
       "images": [
-        "images/placeholders/work-2.svg"
+        "/images/uploads/IMG_1371.jpeg"
       ],
       "pdfs": [
         {
@@ -31,7 +33,9 @@
     {
       "title": "Shattered Silence",
       "description": "A styling project exploring female adolescence and the impact of society’s beauty standards on young women. It focuses on the pressure to fit certain ideals, the insecurities these expectations create, and how they shape the way girls perceive themselves, their bodies and their identity during such a defining stage of life.",
-      "images": [],
+      "images": [
+        "/images/uploads/cb7f2b40-5436-44b6-8f3b-7f3207efb60c.jpeg"
+      ],
       "pdfs": [
         {
           "label": "",
@@ -44,19 +48,24 @@
       "title": "Hue Ruins",
       "description": "A fashion design project developed as part of my Fashion Styling course, consisting of three looks: womenswear, menswear and childrenswear. Each design includes at least three garments and accessories, combining two 2024/2025 fashion trends: intense colours and the emerging survival trend.\n\nI deliberately chose these contrasting trends to challenge myself to bring two very different aesthetics together: the survival trend, characterised by earthy and neutral tones, and the bold, vibrant colours trend. The aim was to create three distinctive designs that successfully merge both influences into a cohesive concept.",
       "images": [
-        "images/placeholders/work-4.svg"
+        "/images/uploads/IMG_1425.jpeg"
       ],
       "pdfs": []
     },
     {
       "title": "Stylist The Label Edition",
-      "description": "",
+      "description": "Professional styling work for The Label Edition’s Spring/Summer 2025 campaign photoshoot, contributing to the creation and coordination of looks to visually represent the collection and bring the brand’s creative vision to life.",
       "images": [
         "/images/uploads/SS-25 Raisha-Ezra Shirt Biarritz-11972.jpg",
         "/images/uploads/SS-25 Raisha-Alma Blouse Cassis-10511 2.jpg",
         "/images/uploads/SS-25 Raisha-Ezra Shirt Biarritz-11857 3.jpg",
         "/images/uploads/SS-25 Raisha-Falda Raya Lino-12389 2.jpg",
-        "/images/uploads/SS-25 Raisha-Falda Raya Lino-12498 2.jpg"
+        "/images/uploads/SS-25 Raisha-Falda Raya Lino-12498 2.jpg",
+        "/images/uploads/SS-25 Raisha-Henry Blazer Mare-11723 3.jpg",
+        "/images/uploads/SS-25 Raisha-Henry Blazer Vita-11392.jpg",
+        "/images/uploads/SS-25 Raisha-Zoe Top Belle-13760.jpg",
+        "/images/uploads/SS-25 Raisha-Clint Shirt Popcorn-12040.jpg",
+        "/images/uploads/SS-25 Raisha-Vivi Top Blueberry-11815.jpg"
       ],
       "pdfs": []
     }
