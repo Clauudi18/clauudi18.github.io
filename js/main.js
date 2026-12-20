@@ -198,13 +198,94 @@ function renderContact(site) {
   });
 }
 
+// ---------- Diseño: colores por sección y letras (data/design.json) ----------
+const isColor = (v) => /^#[0-9a-f]{3,8}$/i.test(String(v ?? '').trim());
+
+// Letras permitidas: nombre -> [parámetro de Google Fonts, tipo genérico de respaldo]
+const FONT_FAMILIES = {
+  'Alex Brush': ['Alex+Brush', 'cursive'], 'Great Vibes': ['Great+Vibes', 'cursive'],
+  'Allura': ['Allura', 'cursive'], 'Parisienne': ['Parisienne', 'cursive'],
+  'Dancing Script': ['Dancing+Script:wght@400;700', 'cursive'],
+  'Playfair Display': ['Playfair+Display:wght@400;700', 'serif'],
+  'Cormorant Garamond': ['Cormorant+Garamond:wght@400;700', 'serif'],
+  'Italiana': ['Italiana', 'serif'], 'Bodoni Moda': ['Bodoni+Moda:wght@400;700', 'serif'],
+  'Marcellus': ['Marcellus', 'serif'],
+  'Montserrat': ['Montserrat:wght@400;700', 'sans-serif'], 'Jost': ['Jost:wght@400;700', 'sans-serif'],
+  'Poppins': ['Poppins:wght@400;700', 'sans-serif'], 'Raleway': ['Raleway:wght@400;700', 'sans-serif'],
+  'Lato': ['Lato:wght@400;700', 'sans-serif'], 'Work Sans': ['Work+Sans:wght@400;700', 'sans-serif'],
+  'Josefin Sans': ['Josefin+Sans:wght@400;700', 'sans-serif'], 'Inter': ['Inter:wght@400;700', 'sans-serif'],
+  'DM Sans': ['DM+Sans:wght@400;700', 'sans-serif'], 'Nunito': ['Nunito:wght@400;700', 'sans-serif'],
+  'Bree Serif': ['Bree+Serif', 'serif'], 'Lora': ['Lora:wght@400;700', 'serif'],
+  'EB Garamond': ['EB+Garamond:wght@400;700', 'serif'],
+  'Libre Baskerville': ['Libre+Baskerville:wght@400;700', 'serif'],
+  'Crimson Pro': ['Crimson+Pro:wght@400;700', 'serif'],
+};
+const FONT_DEFAULTS = { script: 'Alex Brush', label: 'Montserrat', body: 'Bree Serif' };
+const FONT_VARS = { script: '--font-script', label: '--font-label', body: '--font-body' };
+
+// variable CSS que controla cada color de cada sección
+const SECTION_VARS = {
+  header: { logo: '--c-logo', menu: '--c-menu', menu_active_bg: '--c-menu-active-bg', menu_active_text: '--c-menu-active-text' },
+  footer: { bg: '--c-footer-bg', logo: '--c-footer-logo', text: '--c-footer-text' },
+  home: { bg: '--bg-page', tagline_bg: '--c-tagline-bg', tagline_text: '--c-tagline-text', card_titles: '--c-card-title' },
+  about: { bg: '--bg-page', block_bg: '--c-about-block', title: '--c-title', text: '--c-text', quote: '--c-about-quote', accent: '--c-accent' },
+  services: { bg: '--bg-page', title: '--c-title', item_title: '--c-service-item', text: '--c-text', numbers: '--c-services-num' },
+  work: { bg: '--bg-page', title: '--c-title', filter_active: '--c-filter-active', tag_styling: '--c-tag-styling', tag_design: '--c-tag-design' },
+  contact: { bg: '--bg-page', title: '--c-title', labels: '--c-contact-label', text: '--c-text', button: '--c-contact-button' },
+};
+
+function applyDesignColors(design, page) {
+  const root = document.documentElement.style;
+  for (const section of ['header', 'footer', page]) {
+    const map = SECTION_VARS[section];
+    const values = design[section] || {};
+    if (!map) continue;
+    for (const [key, cssVar] of Object.entries(map)) {
+      const v = String(values[key] ?? '').trim();
+      if (!isColor(v)) continue;
+      root.setProperty(cssVar, v);
+      // derivados para que el borde del menú y el texto suave del pie sigan al color elegido
+      if (cssVar === '--c-menu') root.setProperty('--c-menu-border', `color-mix(in srgb, ${v} 60%, transparent)`);
+      if (cssVar === '--c-footer-text') root.setProperty('--c-footer-text-soft', `color-mix(in srgb, ${v} 72%, transparent)`);
+    }
+  }
+}
+
+const loadedFonts = new Set();
+function loadFont(name) {
+  const entry = FONT_FAMILIES[name];
+  if (!entry || loadedFonts.has(name)) return Promise.resolve();
+  loadedFonts.add(name);
+  return new Promise((resolve) => {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = `https://fonts.googleapis.com/css2?family=${entry[0]}&display=swap`;
+    link.onload = resolve;
+    link.onerror = resolve;
+    document.head.appendChild(link);
+  }).then(() => document.fonts.load(`1em "${name}"`).catch(() => {}));
+}
+
+function applyDesignFonts(fonts = {}) {
+  const root = document.documentElement.style;
+  const pending = [];
+  for (const [role, cssVar] of Object.entries(FONT_VARS)) {
+    const name = String(fonts[role] ?? '').trim();
+    if (!FONT_FAMILIES[name] || name === FONT_DEFAULTS[role]) continue;
+    root.setProperty(cssVar, `'${name}', ${FONT_FAMILIES[name][1]}`);
+    pending.push(loadFont(name));
+  }
+  // Espera un máximo de ~2 s a que carguen las letras elegidas, para evitar parpadeos.
+  return Promise.race([Promise.all(pending), new Promise((r) => setTimeout(r, 2000))]);
+}
+
 // ---------- Arranque ----------
 (async function init() {
   const page = document.body.dataset.page;
   try {
     const load = (n) => loadJSON('data/' + n + '.json').catch((e) => { console.error(e); return {}; });
-    const [general, theme, home, about, contact] = await Promise.all(
-      ['general', 'theme', 'home', 'about', 'contact'].map(load)
+    const [general, theme, home, about, contact, design] = await Promise.all(
+      ['general', 'theme', 'home', 'about', 'contact', 'design'].map(load)
     );
     const site = {
       brand: { name: general.brand_name },
@@ -212,12 +293,15 @@ function renderContact(site) {
       theme, home, about, contact,
     };
     applyTheme(site.theme);
+    applyDesignColors(design, page);
     applyBrand(site);
+    const fontsReady = applyDesignFonts(design.fonts);
     if (page === 'home') renderHome(site);
     if (page === 'about') renderAbout(site);
     if (page === 'contact') renderContact(site);
     if (page === 'services') await renderServices();
     if (page === 'work') await renderWork();
+    await fontsReady;
   } finally {
     document.documentElement.classList.remove('pending');
   }

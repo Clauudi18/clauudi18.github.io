@@ -133,7 +133,7 @@ collections:
 
   # ---------------------------------------------------------- COLORES
   - name: theme
-    label: Colores
+    label: Colores generales
     description: Cambian toda la web. El resto de tonos se ajustan solos. Si algo no te gusta, vuelve a poner el valor original que aparece en cada ayuda.
     files:
       - name: theme
@@ -148,3 +148,87 @@ collections:
           - { label: Beige (botones del menú), name: tan, widget: color, hint: "Original: #C4B48A" }
           - { label: Verde oliva (etiquetas), name: olive, widget: color, hint: "Original: #6E6750" }
           - { label: Color del pie de página, name: footer, widget: color, hint: "Original: #3A1119" }
+
+  # ---------------------------------------------------------- DISEÑO
+  - name: design
+    label: Colores por sección y letras
+    description: Cambia el color de cada parte de cada página y las letras de toda la web. Lo que dejes vacío usa los colores generales. Para volver a la letra original, elige la primera de cada lista.
+    files:
+      - name: design
+        label: Diseño
+        file: data/design.json
+        fields:
+          - label: Letras
+            name: fonts
+            widget: object
+            fields:
+              - { label: "Letra de los títulos grandes y el logo", name: script, widget: select, options: [Alex Brush, Great Vibes, Allura, Parisienne, Dancing Script, Playfair Display, Cormorant Garamond, Italiana, Bodoni Moda, Marcellus], default: Alex Brush }
+              - { label: "Letra del menú y las etiquetas", name: label, widget: select, options: [Montserrat, Jost, Poppins, Raleway, Lato, Work Sans, Josefin Sans, Inter, DM Sans], default: Montserrat }
+              - { label: "Letra de los textos", name: body, widget: select, options: [Bree Serif, Lora, Playfair Display, Cormorant Garamond, EB Garamond, Libre Baskerville, Crimson Pro, Nunito, Lato], default: Bree Serif }
+          - label: "Cabecera (logo y menú)"
+            name: header
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Color del logo", name: logo, widget: color, required: false, hint: "Vacío = color general" }
+              - { label: "Color del texto del menú", name: menu, widget: color, required: false, hint: "Vacío = color general" }
+              - { label: "Fondo del botón de la página actual", name: menu_active_bg, widget: color, required: false, hint: "Vacío = color general" }
+              - { label: "Texto del botón de la página actual", name: menu_active_text, widget: color, required: false, hint: "Vacío = color general" }
+          - label: "Inicio (Home)"
+            name: home
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Fondo de la página", name: bg, widget: color, required: false, hint: "Vacío = color general" }
+              - { label: "Fondo del recuadro de la frase", name: tagline_bg, widget: color, required: false, hint: "Vacío = color general" }
+              - { label: "Color de la frase", name: tagline_text, widget: color, required: false, hint: "Vacío = color general" }
+              - { label: "Color de los títulos de las 4 fotos", name: card_titles, widget: color, required: false, hint: "Vacío = color general" }
+          - label: "Sobre mí (About)"
+            name: about
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Fondo de la página", name: bg, widget: color, required: false, hint: "Vacío = color general" }
+              - { label: "Fondo del bloque con tu foto", name: block_bg, widget: color, required: false, hint: "Vacío = color general" }
+              - { label: "Color de los títulos", name: title, widget: color, required: false, hint: "Vacío = color general" }
+              - { label: "Color de los textos", name: text, widget: color, required: false, hint: "Vacío = color general" }
+              - { label: "Color de la frase destacada y de los puestos", name: quote, widget: color, required: false, hint: "Vacío = color general" }
+              - { label: "Color de los detalles (línea de la frase y empresas)", name: accent, widget: color, required: false, hint: "Vacío = color general" }
+          - label: "Servicios (Services)"
+            name: services
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Fondo de la página", name: bg, widget: color, required: false, hint: "Vacío = color general" }
+              - { label: "Color del título", name: title, widget: color, required: false, hint: "Vacío = color general" }
+              - { label: "Color del nombre de cada servicio", name: item_title, widget: color, required: false, hint: "Vacío = color general" }
+              - { label: "Color de las descripciones", name: text, widget: color, required: false, hint: "Vacío = color general" }
+              - { label: "Color de los números (vacío = varios colores)", name: numbers, widget: color, required: false, hint: "Vacío = color general" }
+          - label: "Portfolio (Work)"
+            name: work
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Fondo de la página", name: bg, widget: color, required: false, hint: "Vacío = color general" }
+              - { label: "Color del título", name: title, widget: color, required: false, hint: "Vacío = color general" }
+              - { label: "Botón de filtro activo", name: filter_active, widget: color, required: false, hint: "Vacío = color general" }
+              - { label: "Etiqueta Styling", name: tag_styling, widget: color, required: false, hint: "Vacío = color general" }
+              - { label: "Etiqueta Design", name: tag_design, widget: color, required: false, hint: "Vacío = color general" }
+          - label: "Contacto (Contact)"
+            name: contact
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Fondo de la página", name: bg, widget: color, required: false, hint: "Vacío = color general" }
+              - { label: "Color del título", name: title, widget: color, required: false, hint: "Vacío = color general" }
+              - { label: "Color de las etiquetas (Email, Based in…)", name: labels, widget: color, required: false, hint: "Vacío = color general" }
+              - { label: "Color de los textos y datos", name: text, widget: color, required: false, hint: "Vacío = color general" }
+              - { label: "Color del botón de enviar", name: button, widget: color, required: false, hint: "Vacío = color general" }
+          - label: "Pie de página"
+            name: footer
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Fondo del pie", name: bg, widget: color, required: false, hint: "Vacío = color general" }
+              - { label: "Color del nombre", name: logo, widget: color, required: false, hint: "Vacío = color general" }
+              - { label: "Color del texto", name: text, widget: color, required: false, hint: "Vacío = color general" }

@@ -1,0 +1,53 @@
+{
+  "fonts": {
+    "script": "Alex Brush",
+    "label": "Montserrat",
+    "body": "Bree Serif"
+  },
+  "header": {
+    "logo": "",
+    "menu": "",
+    "menu_active_bg": "",
+    "menu_active_text": ""
+  },
+  "home": {
+    "bg": "",
+    "tagline_bg": "",
+    "tagline_text": "",
+    "card_titles": ""
+  },
+  "about": {
+    "bg": "",
+    "block_bg": "",
+    "title": "",
+    "text": "",
+    "quote": "",
+    "accent": ""
+  },
+  "services": {
+    "bg": "",
+    "title": "",
+    "item_title": "",
+    "text": "",
+    "numbers": ""
+  },
+  "work": {
+    "bg": "",
+    "title": "",
+    "filter_active": "",
+    "tag_styling": "",
+    "tag_design": ""
+  },
+  "contact": {
+    "bg": "",
+    "title": "",
+    "labels": "",
+    "text": "",
+    "button": ""
+  },
+  "footer": {
+    "bg": "",
+    "logo": "",
+    "text": ""
+  }
+}
