@@ -2,7 +2,7 @@
   "items": [
     {
       "title": "Personal Shopper",
-      "description": "One-to-one shopping sessions built around your body, your budget, and the life you actually lead — not a trend list.",
+      "description": "One-to-one shopping sessions built around your body, your budget, and the life you actually lead, not a trend list.",
       "image": "/images/uploads/IMG_1418.jpeg"
     },
     {
@@ -17,12 +17,12 @@
     },
     {
       "title": "Event Styling",
-      "description": "From weddings to work galas — a look built for the occasion, the venue, and how you want to feel walking in.",
+      "description": "From weddings to work galas, a look built for the occasion, the venue, and how you want to feel walking in.",
       "image": "/images/uploads/IMG_1420.jpeg"
     },
     {
       "title": "Shooting Stylist",
-      "description": "On-set styling for editorial, campaign, or personal shoots — concept, garments, fittings, and continuity on the day.",
+      "description": "On-set styling for editorial, campaign, or personal shoots, concept, garments, fittings, and continuity on the day.",
       "image": "/images/uploads/IMG_3758.jpeg"
     }
   ]
