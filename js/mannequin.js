@@ -330,11 +330,11 @@
     const lift = svgEl('filter', { id: 'mq-lift', x: '-30%', y: '-30%', width: '160%', height: '160%' }, defs);
     svgEl('feDropShadow', { dx: 0, dy: 6, stdDeviation: 6, 'flood-color': '#2a0a12', 'flood-opacity': 0.5 }, lift);
     grad('mq-glow', { cx: CX, cy: 380, r: 330 }, [['0%', '#e6ccd0', 0.85], ['55%', '#e6ccd0', 0.3], ['100%', '#e6ccd0', 0]]);
-    grad('mq-floor-g', { cx: 508, cy: 810, r: 190 }, [['0%', '#3a1119', 0.28], ['100%', '#3a1119', 0]]);
+    grad('mq-floor-g', { cx: 501, cy: 810, r: 190 }, [['0%', '#3a1119', 0.28], ['100%', '#3a1119', 0]]);
 
     // fondo de taller: luz suave y suelo
     svgEl('circle', { cx: CX, cy: 380, r: 330, fill: 'url(#mq-glow)' }, svg);
-    svgEl('ellipse', { cx: 508, cy: 812, rx: 190, ry: 20, fill: 'url(#mq-floor-g)' }, svg);
+    svgEl('ellipse', { cx: 501, cy: 812, rx: 190, ry: 20, fill: 'url(#mq-floor-g)' }, svg);
 
     // piezas (recortadas por el contorno del busto)
     const pieces = svgEl('g', { 'clip-path': 'url(#mq-clip)' }, svg);
