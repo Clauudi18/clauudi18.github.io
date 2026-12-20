@@ -50,11 +50,35 @@ collections:
                 required: false
                 summary: "{{fields.image}}"
                 field: { label: Foto, name: image, widget: image }
+              - label: "Documentos PDF (opcional)"
+                name: pdfs
+                widget: list
+                label_singular: PDF
+                required: false
+                summary: "{{fields.label}}"
+                hint: "Puedes añadir uno o varios. Salen como botones dentro de la ventana de la sección."
+                fields:
+                  - { label: "Texto del botón", name: label, widget: string, required: false, hint: "Ej.: Lookbook, Dossier… Si lo dejas vacío pone «Open PDF»." }
+                  - { label: "Archivo PDF", name: file, widget: file, required: false, hint: "Sube el PDF aquí. Si pesa mucho (más de 25 MB), mejor usa el enlace de abajo." }
+                  - { label: "O enlace a un PDF (Drive, Dropbox…)", name: link, widget: string, required: false, hint: "Opcional. Solo se usa si no subes archivo." }
+
+  # ---------------------------------------------------------- PORTFOLIO EN PDF
+  - name: portfolio_pdf
+    label: Botón del portfolio (PDF)
+    description: El botón bonito que aparece en About y en Work y abre tu portfolio completo en PDF. Si no subes nada, el botón no se muestra.
+    files:
+      - name: portfolio_pdf
+        label: Portfolio en PDF
+        file: data/portfolio.json
+        fields:
+          - { label: "Texto del botón", name: label, widget: string, required: false, default: "View my full portfolio" }
+          - { label: "Archivo PDF del portfolio", name: file, widget: file, required: false, hint: "Sube aquí el PDF. Si pesa más de 25 MB, comprímelo (por ejemplo en ilovepdf.com → Comprimir PDF) o usa el enlace de abajo." }
+          - { label: "O enlace al PDF (Drive, Dropbox…)", name: link, widget: string, required: false, hint: "Opcional. Solo se usa si no subes archivo. En Drive: Compartir → «Cualquiera con el enlace»." }
 
   # ---------------------------------------------------------- SERVICIOS
   - name: services
     label: Servicios (Services)
-    description: La lista de la página Services. Se numeran solos y se pueden reordenar arrastrando.
+    description: Las tarjetas de la página Services (foto, título y descripción). Se numeran solas y se pueden reordenar arrastrando.
     files:
       - name: services
         label: Lista de servicios
@@ -68,6 +92,7 @@ collections:
             fields:
               - { label: Título, name: title, widget: string }
               - { label: Descripción, name: description, widget: text }
+              - { label: "Foto (opcional)", name: image, widget: image, required: false, hint: "Mejor horizontal (formato 4:3). Si no pones foto, se ve una imagen de muestra." }
 
   # ---------------------------------------------------------- INICIO
   - name: home
@@ -204,6 +229,8 @@ collections:
               - { label: "Color de los textos", name: text, widget: color, required: false, hint: "Vacío = color general" }
               - { label: "Color de la frase destacada y de los puestos", name: quote, widget: color, required: false, hint: "Vacío = color general" }
               - { label: "Color de los detalles (línea de la frase y empresas)", name: accent, widget: color, required: false, hint: "Vacío = color general" }
+              - { label: "Fondo del botón del portfolio (PDF)", name: pdf_button, widget: color, required: false, hint: "Vacío = color principal" }
+              - { label: "Texto del botón del portfolio (PDF)", name: pdf_button_text, widget: color, required: false, hint: "Vacío = color del fondo de la web" }
           - label: "Servicios (Services)"
             name: services
             widget: object
@@ -225,6 +252,8 @@ collections:
               - { label: "Color del trozo al pasar el ratón (y de su título)", name: hover, widget: color, required: false, hint: "Vacío = rosa original" }
               - { label: "Color de los títulos junto al maniquí", name: labels, widget: color, required: false, hint: "Vacío = color general" }
               - { label: "Color de las líneas y puntos", name: lines, widget: color, required: false, hint: "Vacío = color general" }
+              - { label: "Fondo del botón del portfolio (PDF)", name: pdf_button, widget: color, required: false, hint: "Vacío = color principal" }
+              - { label: "Texto del botón del portfolio (PDF)", name: pdf_button_text, widget: color, required: false, hint: "Vacío = color del fondo de la web" }
           - label: "Contacto (Contact)"
             name: contact
             widget: object

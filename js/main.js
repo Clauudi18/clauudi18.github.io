@@ -84,22 +84,52 @@ function renderAbout(site) {
 }
 
 // ---------- Services ----------
+// Tarjetas con foto, título y descripción. La foto es opcional: si Claudia aún no ha puesto
+// una en un servicio, se ve una imagen de muestra para que la tarjeta no quede vacía.
+const SERVICE_PLACEHOLDERS = ['work-1', 'work-2', 'work-3', 'work-4', 'work-5', 'work-6']
+  .map((n) => `images/placeholders/${n}.svg`);
+
 async function renderServices() {
   const list = $('#service-list');
   try {
     const data = await loadJSON('data/services.json');
-    list.innerHTML = (data.items || []).map((s, i) => `
-      <div class="service-item">
-        <div class="num">${String(i + 1).padStart(2, '0')}</div>
-        <div>
+    list.innerHTML = (data.items || []).map((s, i) => {
+      const img = safeUrl(s.image) || SERVICE_PLACEHOLDERS[i % SERVICE_PLACEHOLDERS.length];
+      return `
+      <article class="service-card">
+        <div class="service-photo">
+          <img src="${esc(img)}" alt="${esc(s.title)}" loading="lazy">
+          <span class="service-tag">${String(i + 1).padStart(2, '0')}</span>
+        </div>
+        <div class="service-body">
           <h3>${esc(s.title)}</h3>
           <p>${esc(s.description)}</p>
         </div>
-      </div>`).join('') || '<p class="empty-note">Services coming soon.</p>';
+      </article>`;
+    }).join('') || '<p class="empty-note">Services coming soon.</p>';
   } catch (e) {
     list.innerHTML = '<p class="empty-note">Services are being updated — please check back soon.</p>';
     console.error(e);
   }
+}
+
+// ---------- Botón del portfolio en PDF ----------
+// Datos en data/portfolio.json. Si no hay PDF ni enlace, el botón no se muestra.
+function renderPortfolioButton(portfolio) {
+  const holder = $('#portfolio-cta');
+  if (!holder) return;
+  const url = safeUrl(portfolio.file) || safeUrl(portfolio.link);
+  if (!url) { holder.hidden = true; return; }
+  const label = String(portfolio.label || '').trim() || 'View my full portfolio';
+  holder.innerHTML = `
+    <a class="pdf-btn" href="${esc(url)}" target="_blank" rel="noopener">
+      <span class="pdf-btn-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11.5v5.2M9.6 14.4l2.4 2.4 2.4-2.4"/></svg>
+      </span>
+      <span class="pdf-btn-text">${esc(label)}</span>
+      <span class="pdf-btn-tag">PDF</span>
+    </a>`;
+  holder.hidden = false;
 }
 
 // ---------- Work ----------
@@ -115,7 +145,7 @@ async function renderWork() {
   }
   if ($('#work-title') && data.title) $('#work-title').textContent = data.title;
   if ($('#work-intro')) $('#work-intro').textContent = data.intro || '';
-  const sections = Array.isArray(data.sections) ? data.sections.filter((s) => s && (s.title || s.description || (s.images && s.images.length))) : [];
+  const sections = Array.isArray(data.sections) ? data.sections.filter((s) => s && (s.title || s.description || (s.images && s.images.length) || (s.pdfs && s.pdfs.length))) : [];
   if (typeof window.renderMannequin !== 'function') {
     root.innerHTML = '<p class="empty-note">Portfolio is being updated — please check back soon.</p>';
     return;
@@ -209,9 +239,9 @@ const SECTION_VARS = {
   header: { logo: '--c-logo', menu: '--c-menu', menu_active_bg: '--c-menu-active-bg', menu_active_text: '--c-menu-active-text' },
   footer: { bg: '--c-footer-bg', logo: '--c-footer-logo', text: '--c-footer-text' },
   home: { bg: '--bg-page', tagline_bg: '--c-tagline-bg', tagline_text: '--c-tagline-text', card_titles: '--c-card-title' },
-  about: { bg: '--bg-page', block_bg: '--c-about-block', title: '--c-title', text: '--c-text', quote: '--c-about-quote', accent: '--c-accent' },
+  about: { bg: '--bg-page', block_bg: '--c-about-block', title: '--c-title', text: '--c-text', quote: '--c-about-quote', accent: '--c-accent', pdf_button: '--c-pdf-btn', pdf_button_text: '--c-pdf-btn-text' },
   services: { bg: '--bg-page', title: '--c-title', item_title: '--c-service-item', text: '--c-text', numbers: '--c-services-num' },
-  work: { bg: '--bg-page', title: '--c-title', pieces: '--c-mq-piece', hover: '--c-mq-hover', labels: '--c-mq-label', lines: '--c-mq-line' },
+  work: { bg: '--bg-page', title: '--c-title', pieces: '--c-mq-piece', hover: '--c-mq-hover', labels: '--c-mq-label', lines: '--c-mq-line', pdf_button: '--c-pdf-btn', pdf_button_text: '--c-pdf-btn-text' },
   contact: { bg: '--bg-page', title: '--c-title', labels: '--c-contact-label', text: '--c-text', button: '--c-contact-button' },
 };
 
@@ -265,8 +295,8 @@ function applyDesignFonts(fonts = {}) {
   const page = document.body.dataset.page;
   try {
     const load = (n) => loadJSON('data/' + n + '.json').catch((e) => { console.error(e); return {}; });
-    const [general, theme, home, about, contact, design] = await Promise.all(
-      ['general', 'theme', 'home', 'about', 'contact', 'design'].map(load)
+    const [general, theme, home, about, contact, design, portfolio] = await Promise.all(
+      ['general', 'theme', 'home', 'about', 'contact', 'design', 'portfolio'].map(load)
     );
     const site = {
       brand: { name: general.brand_name },
@@ -278,10 +308,10 @@ function applyDesignFonts(fonts = {}) {
     applyBrand(site);
     const fontsReady = applyDesignFonts(design.fonts);
     if (page === 'home') renderHome(site);
-    if (page === 'about') renderAbout(site);
+    if (page === 'about') { renderAbout(site); renderPortfolioButton(portfolio); }
     if (page === 'contact') renderContact(site);
     if (page === 'services') await renderServices();
-    if (page === 'work') await renderWork();
+    if (page === 'work') { renderPortfolioButton(portfolio); await renderWork(); }
     await fontsReady;
   } finally {
     document.documentElement.classList.remove('pending');

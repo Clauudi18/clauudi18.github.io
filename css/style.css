@@ -692,3 +692,69 @@ footer .footer-meta {
 
 /* sin marco al volver del popup */
 .mq-svg:focus, .mq-svg:focus-visible, .mq-wrap:focus { outline: none; }
+
+/* ============================================================
+   Actualización: Services en tarjetas, About sin marco, botón PDF, PDFs en el popup
+   ============================================================ */
+
+/* ---- About: foto sin marco ---- */
+.about-block img { border: 0; border-radius: 4px; width: 100%; max-width: 420px; height: auto; display: block; }
+
+/* ---- Services: tarjetas con foto, título y descripción ---- */
+.service-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+.service-card { display: flex; flex-direction: column; background: color-mix(in srgb, var(--cream) 60%, white); border-radius: 3px; overflow: hidden; box-shadow: 0 1px 0 var(--line), 0 10px 30px -18px rgba(58, 17, 25, 0.45); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.service-card:hover { transform: translateY(-4px); box-shadow: 0 1px 0 var(--line), 0 18px 36px -16px rgba(58, 17, 25, 0.5); }
+.service-photo { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--cream-deep); }
+.service-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease; }
+.service-card:hover .service-photo img { transform: scale(1.05); }
+.service-tag {
+  position: absolute; top: 14px; left: 14px;
+  font-family: var(--font-label); font-weight: 700; font-size: 0.68rem; letter-spacing: 0.06em;
+  color: #fff; padding: 5px 13px; border-radius: 999px;
+  background: var(--c-services-num, var(--num-color, var(--rose)));
+}
+.service-card:nth-child(5n+1) { --num-color: var(--rose); }
+.service-card:nth-child(5n+2) { --num-color: var(--burgundy); }
+.service-card:nth-child(5n+3) { --num-color: var(--gold); }
+.service-card:nth-child(5n+4) { --num-color: var(--olive); }
+.service-card:nth-child(5n+5) { --num-color: var(--tan-deep); }
+.service-body { padding: 22px 24px 26px; }
+.service-body h3 { font-family: var(--font-label); font-weight: 700; font-size: 1.05rem; color: var(--c-service-item, var(--ink)); margin: 0 0 8px; }
+.service-body p { margin: 0; color: var(--c-text, var(--ink-60)); white-space: pre-line; }
+@media (max-width: 960px) { .service-list { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .service-list { grid-template-columns: 1fr; } }
+
+/* ---- Botón del portfolio en PDF ---- */
+.pdf-cta { margin: 26px 0 8px; }
+.pdf-cta[hidden] { display: none; }
+.work-section .pdf-cta { margin: 6px 0 22px; }
+.pdf-btn {
+  --btn: var(--c-pdf-btn, var(--burgundy));
+  --btn-text: var(--c-pdf-btn-text, var(--cream));
+  position: relative; display: inline-flex; align-items: center; gap: 14px;
+  padding: 8px 10px 8px 12px; border-radius: 999px; text-decoration: none;
+  background: var(--btn); color: var(--btn-text);
+  font-family: var(--font-label); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.09em; text-transform: uppercase;
+  box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--btn) 80%, black), inset 0 0 0 1.5px color-mix(in srgb, var(--gold) 70%, transparent);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+.pdf-btn-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: color-mix(in srgb, var(--btn-text) 14%, transparent); transition: transform 0.3s ease; }
+.pdf-btn-text { padding-right: 2px; }
+.pdf-btn-tag { background: var(--gold); color: var(--burgundy); font-size: 0.68rem; padding: 7px 12px; border-radius: 999px; letter-spacing: 0.08em; }
+.pdf-btn:hover { transform: translateY(-3px); box-shadow: 0 16px 28px -10px color-mix(in srgb, var(--btn) 80%, black), inset 0 0 0 1.5px var(--gold); background: color-mix(in srgb, var(--btn) 88%, var(--gold)); }
+.pdf-btn:hover .pdf-btn-icon { transform: translateY(2px) scale(1.06); }
+.pdf-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+@media (max-width: 480px) { .pdf-btn { font-size: 0.72rem; gap: 10px; } .pdf-btn-icon { width: 34px; height: 34px; } }
+
+/* ---- PDFs dentro del popup de Work ---- */
+.mq-docs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.mq-docs[hidden] { display: none; }
+.mq-doc {
+  display: inline-flex; align-items: center; gap: 9px; padding: 10px 18px 10px 14px; border-radius: 999px; text-decoration: none;
+  background: var(--burgundy); color: var(--cream);
+  font-family: var(--font-label); font-weight: 700; font-size: 0.74rem; letter-spacing: 0.07em; text-transform: uppercase;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--gold) 70%, transparent); transition: transform 0.2s, background 0.2s;
+}
+.mq-doc:hover { transform: translateY(-2px); background: var(--rose); }
+.mq-doc:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.mq-nav { width: 44px; height: 44px; font-size: 17px; box-shadow: 0 3px 10px rgba(58, 17, 25, 0.3); }

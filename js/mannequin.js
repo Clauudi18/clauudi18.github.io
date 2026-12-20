@@ -202,6 +202,7 @@
           <p class="mq-dlg-count" id="mq-dlg-count"></p>
           <h2 id="mq-dlg-title"></h2>
           <p class="mq-dlg-desc" id="mq-dlg-desc"></p>
+          <div class="mq-docs" id="mq-docs" hidden></div>
         </div>
       </div>`;
     root.appendChild(dlg);
@@ -222,6 +223,20 @@
         </div>
         ${multi ? `<div class="mq-thumbs">${imgs.map((u, i) =>
           `<button type="button" class="${i === idx ? 'on' : ''}" data-i="${i}" aria-label="Photo ${i + 1}"><img src="${esc(safeUrl(u))}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}`;
+    }
+    // Enlaces a PDF de la sección (cada uno: {label, file, link})
+    const docs = dlg.querySelector('#mq-docs');
+    function drawDocs(list) {
+      const items = (Array.isArray(list) ? list : [])
+        .map((d) => (typeof d === 'string' ? { file: d } : d || {}))
+        .map((d) => ({ label: String(d.label || '').trim(), url: safeUrl(d.file) || safeUrl(d.link) }))
+        .filter((d) => d.url);
+      docs.hidden = !items.length;
+      docs.innerHTML = items.map((d, k) => `
+        <a class="mq-doc" href="${esc(d.url)}" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
+          <span>${esc(d.label || (items.length > 1 ? 'Open PDF ' + (k + 1) : 'Open PDF'))}</span>
+        </a>`).join('');
     }
     const go = (d) => { if (imgs.length > 1) { idx = (idx + d + imgs.length) % imgs.length; drawGallery(); } };
 
@@ -246,6 +261,7 @@
         dlg.querySelector('#mq-dlg-desc').textContent = section.description || '';
         dlg.querySelector('#mq-dlg-count').textContent = `${String(i + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
         drawGallery();
+        drawDocs(section.pdfs);
         dlg.scrollTop = 0;
         if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
       },
