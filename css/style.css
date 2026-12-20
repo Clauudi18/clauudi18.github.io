@@ -87,7 +87,7 @@ p { margin: 0 0 1em; }
 
 /* ---------- Decorative swatch strip — a stylist's colour story,
    pulled straight from the real palette above, not invented. ---------- */
-.swatch-strip {
+.swatch-strip { display: none !important;
   position: fixed;
   left: 0; top: 0; bottom: 0;
   width: 14px;
