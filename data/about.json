@@ -1,6 +1,6 @@
 {
   "title": "About…",
-  "photo": "images/placeholders/portrait.svg",
+  "photo": "/images/uploads/_DSC0843.jpeg",
   "paragraphs": [
     "Hi! I'm a fashion enthusiast originally from Barcelona, Spain. I studied Fashion Design and Fashion Styling in both Barcelona and Milan, where I had the opportunity to develop my creativity, technical skills, and understanding of the fashion industry from an international perspective.",
     "I am currently based in Linköping, Sweden, where I am working while continuing to grow professionally within the fashion industry. I am passionate about fashion, styling, creativity, travelling, and discovering new cultures. I also enjoy learning languages and believe that experiencing different countries and perspectives is a constant source of inspiration for my work."
@@ -14,14 +14,19 @@
       "description": "During my internship at The Label Edition, I gained hands-on experience in the fashion industry by supporting the design and production process, assisting with garment development, and collaborating with the creative team. I also worked as a stylist during Barcelona Fashion Week, helping to prepare looks and ensuring every outfit reflected the brand's vision throughout the event."
     },
     {
-      "role": "Fashion Sales Assistant",
-      "company": "Stradivarius",
-      "description": "Working at Stradivarius strengthened my understanding of customer service, visual merchandising, and the commercial side of the fashion industry. It also enhanced my communication skills and my ability to identify customers' needs while maintaining the brand's image."
+      "role": "Fashion Designer",
+      "company": "TROT & trottinete",
+      "description": "Worked as a Uniform Fashion Designer in Portugal during the summer season, contributing to the design and development of hotel uniforms and adapting designs to the specific needs of different hospitality sectors."
     },
     {
-      "role": "Fashion Designer",
-      "company": "",
-      "description": "I have experience designing uniform collections for hotels and hospitality businesses, creating garments that combine functionality, comfort, and a strong visual identity. Throughout my work, I have also participated in different fashion projects, developing concepts, technical drawings, garment specifications, and collections from the initial idea to the final design."
+      "role": "Costume Designer",
+      "company": "Theater",
+      "description": "La flauta mágica (Theatrical Production, Barcelona). Responsible for garment design and construction, developing costume proposals tailored to the characters and the overall aesthetic of the production."
+    },
+    {
+      "role": "Costume Designer",
+      "company": "VideoClip",
+      "description": "Conceptualisation and creation of looks for a music video, including garment selection, development of visual concepts and styling adaptations."
     }
   ]
 }
