@@ -1,0 +1,150 @@
+# ============================================================
+# Panel de edición de la web de Claudia (Sveltia CMS)
+# Se abre en:  https://clauudi18.github.io/admin/
+# ============================================================
+
+backend:
+  name: github
+  repo: Clauudi18/clauudi18.github.io
+  branch: main
+  # --- LOGIN ---
+  # Ahora mismo entra con "Sign In with Token" (token de GitHub, ver README).
+  # Para entrar con usuario y contraseña (recomendado para Claudia), despliega
+  # Sveltia CMS Additions (README, parte 3) y quita el "#" de estas dos líneas:
+  # auth_type: additions
+  # base_url: https://TU-WORKER.workers.dev
+
+locale: es
+
+media_folder: /images/uploads
+public_folder: /images/uploads
+
+collections:
+  # ---------------------------------------------------------- PORTFOLIO
+  - name: work
+    label: Portfolio (Work)
+    label_singular: Portfolio
+    description: Las fotos de la página Work. Arrastra para cambiar el orden; el filtro Styling/Design se crea solo.
+    files:
+      - name: work
+        label: Piezas del portfolio
+        file: data/work.json
+        fields:
+          - label: Piezas
+            name: items
+            widget: list
+            label_singular: Pieza
+            summary: "{{fields.title}} ({{fields.category}})"
+            fields:
+              - { label: Título, name: title, widget: string }
+              - { label: Categoría, name: category, widget: select, options: [Styling, Design] }
+              - { label: Foto, name: image, widget: image, hint: "Mejor vertical (formato 3:4)." }
+              - { label: Descripción, name: description, widget: text, required: false }
+
+  # ---------------------------------------------------------- SERVICIOS
+  - name: services
+    label: Servicios (Services)
+    description: La lista de la página Services. Se numeran solos y se pueden reordenar arrastrando.
+    files:
+      - name: services
+        label: Lista de servicios
+        file: data/services.json
+        fields:
+          - label: Servicios
+            name: items
+            widget: list
+            label_singular: Servicio
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Título, name: title, widget: string }
+              - { label: Descripción, name: description, widget: text }
+
+  # ---------------------------------------------------------- INICIO
+  - name: home
+    label: Inicio (Home)
+    description: La foto grande, la frase y las cuatro fotos de la portada.
+    files:
+      - name: home
+        label: Portada
+        file: data/home.json
+        fields:
+          - { label: Foto grande, name: hero_image, widget: image, hint: "Mejor horizontal (formato 16:9)." }
+          - { label: Descripción de la foto (para accesibilidad), name: hero_alt, widget: string, required: false }
+          - { label: Frase sobre la foto, name: tagline, widget: string }
+          - { label: Foto de About, name: card_about, widget: image }
+          - { label: Foto de Services, name: card_services, widget: image }
+          - { label: Foto de Work, name: card_work, widget: image }
+          - { label: Foto de Contact, name: card_contact, widget: image }
+
+  # ---------------------------------------------------------- SOBRE MÍ
+  - name: about
+    label: Sobre mí (About)
+    description: Tu foto, tu texto y tu experiencia.
+    files:
+      - name: about
+        label: Página About
+        file: data/about.json
+        fields:
+          - { label: Título grande, name: title, widget: string }
+          - { label: Tu foto, name: photo, widget: image, hint: "Mejor vertical." }
+          - label: Texto de presentación
+            name: paragraphs
+            widget: list
+            hint: "Cada elemento es un párrafo. Puedes añadir, borrar o reordenar."
+            field: { label: Párrafo, name: paragraph, widget: text }
+          - { label: Frase destacada, name: quote, widget: text, required: false }
+          - { label: Título de la sección de experiencia, name: experience_title, widget: string }
+          - label: Experiencia
+            name: experience
+            widget: list
+            label_singular: Experiencia
+            summary: "{{fields.role}} — {{fields.company}}"
+            fields:
+              - { label: Puesto, name: role, widget: string }
+              - { label: Empresa (opcional), name: company, widget: string, required: false }
+              - { label: Descripción, name: description, widget: text }
+
+  # ---------------------------------------------------------- CONTACTO
+  - name: contact
+    label: Contacto (Contact)
+    description: Tus datos de contacto. Lo que dejes vacío no se muestra.
+    files:
+      - name: contact
+        label: Página Contact
+        file: data/contact.json
+        fields:
+          - { label: Título, name: title, widget: string }
+          - { label: Texto de bienvenida, name: intro, widget: text, required: false }
+          - { label: Email, name: email, widget: string, required: false, hint: "Aparece en la web y recibe los mensajes del formulario." }
+          - { label: Ciudad, name: location, widget: string, required: false }
+          - { label: Instagram (sin @), name: instagram, widget: string, required: false }
+          - { label: Enlace del servicio de formulario (avanzado), name: form_endpoint, widget: string, required: false, hint: "Déjalo vacío para que el formulario abra el correo del visitante. Con Formspree u otro servicio, pega aquí su enlace." }
+
+  # ---------------------------------------------------------- GENERAL
+  - name: general
+    label: Nombre y pie de página
+    files:
+      - name: general
+        label: Nombre de la web
+        file: data/general.json
+        fields:
+          - { label: Nombre (logo y pie), name: brand_name, widget: string }
+          - { label: Texto del pie de página, name: footer_text, widget: string, required: false }
+
+  # ---------------------------------------------------------- COLORES
+  - name: theme
+    label: Colores
+    description: Cambian toda la web. El resto de tonos se ajustan solos. Si algo no te gusta, vuelve a poner el valor original que aparece en cada ayuda.
+    files:
+      - name: theme
+        label: Paleta de colores
+        file: data/theme.json
+        fields:
+          - { label: Fondo de la web, name: cream, widget: color, hint: "Original: #FBF6E4" }
+          - { label: Color principal (logo, títulos, texto), name: burgundy, widget: color, hint: "Original: #5C1E29" }
+          - { label: Rosa (títulos script, acentos), name: rose, widget: color, hint: "Original: #B5657A" }
+          - { label: Rosa claro (fondo de About), name: rose_bg, widget: color, hint: "Original: #E6CCD0" }
+          - { label: Dorado (detalles, etiquetas), name: gold, widget: color, hint: "Original: #D9A054" }
+          - { label: Beige (botones del menú), name: tan, widget: color, hint: "Original: #C4B48A" }
+          - { label: Verde oliva (etiquetas), name: olive, widget: color, hint: "Original: #6E6750" }
+          - { label: Color del pie de página, name: footer, widget: color, hint: "Original: #3A1119" }

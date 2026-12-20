@@ -1,0 +1,40 @@
+{
+  "items": [
+    {
+      "title": "Barcelona Fashion Week",
+      "category": "Styling",
+      "image": "images/placeholders/work-1.svg",
+      "description": "Backstage styling and look preparation during Barcelona Fashion Week."
+    },
+    {
+      "title": "Golden Hour Editorial",
+      "category": "Styling",
+      "image": "images/placeholders/work-2.svg",
+      "description": "Personal shoot exploring texture and warm tones at sunset."
+    },
+    {
+      "title": "Hotel Uniform Collection",
+      "category": "Design",
+      "image": "images/placeholders/work-3.svg",
+      "description": "A uniform collection designed for a boutique hotel, balancing comfort, function and brand identity."
+    },
+    {
+      "title": "Studio Portrait Series",
+      "category": "Styling",
+      "image": "images/placeholders/work-4.svg",
+      "description": "Wardrobe styling for a natural-light studio portrait series."
+    },
+    {
+      "title": "Capsule Collection Sketches",
+      "category": "Design",
+      "image": "images/placeholders/work-5.svg",
+      "description": "Technical drawings and garment specs from an early-stage capsule collection."
+    },
+    {
+      "title": "Client Wardrobe Edit",
+      "category": "Styling",
+      "image": "images/placeholders/work-6.svg",
+      "description": "Before-and-after from a full wardrobe edit and reorganisation."
+    }
+  ]
+}
