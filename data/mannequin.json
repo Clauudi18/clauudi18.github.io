@@ -3,22 +3,22 @@
   "intro": "Hover over a piece of the mannequin and click to see the project.",
   "sections": [
     {
-      "title": "Barcelona Fashion Week",
-      "description": "Backstage styling and look preparation during Barcelona Fashion Week.",
+      "title": "False Reverie",
+      "description": "False Reverie was developed as my final project for the Fashion Styling and Fashion Design course at the Accademia di Belle Arti di Brera in Milan, under the mentorship of fashion designer Francesca Liberatore.\n\nThe project explores the thin line between dreams and reality, drawing inspiration from vivid dreams that feel so real they become difficult to distinguish from reality, blurring the boundaries between what is experienced and what is imagined.",
       "images": [
         "images/placeholders/work-1.svg"
       ]
     },
     {
-      "title": "Golden Hour Editorial",
-      "description": "Personal shoot exploring texture and warm tones at sunset.",
+      "title": "Inherited Submission",
+      "description": "This is an independent project exploring the historical and ongoing subordination of women and how they continue to be treated as an inferior gender. Through fashion, the collection aims to expose the inequalities, expectations and struggles women face, particularly those that have been normalised and disguised as an ordinary part of everyday life.",
       "images": [
         "images/placeholders/work-2.svg"
       ]
     },
     {
-      "title": "Hotel Uniform Collection",
-      "description": "A uniform collection designed for a boutique hotel, balancing comfort, function and brand identity.",
+      "title": "Shattered Silence",
+      "description": "A styling project exploring female adolescence and the impact of society’s beauty standards on young women. It focuses on the pressure to fit certain ideals, the insecurities these expectations create, and how they shape the way girls perceive themselves, their bodies and their identity during such a defining stage of life.",
       "images": [
         "images/placeholders/work-3.svg"
       ]
