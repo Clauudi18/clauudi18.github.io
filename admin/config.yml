@@ -20,26 +20,36 @@ media_folder: /images/uploads
 public_folder: /images/uploads
 
 collections:
-  # ---------------------------------------------------------- PORTFOLIO
-  - name: work
-    label: Portfolio (Work)
+  # ---------------------------------------------------------- PORTFOLIO (MANIQUÍ)
+  - name: mannequin
+    label: Portfolio (Work · maniquí)
     label_singular: Portfolio
-    description: Las fotos de la página Work. Arrastra para cambiar el orden; el filtro Styling/Design se crea solo.
+    description: Cada sección es un trozo del maniquí de la página Work. Al añadir o quitar secciones, el maniquí se reparte solo. Puedes ordenarlas arrastrando (la primera queda arriba a la izquierda).
     files:
-      - name: work
-        label: Piezas del portfolio
-        file: data/work.json
+      - name: mannequin
+        label: Maniquí y secciones
+        file: data/mannequin.json
         fields:
-          - label: Piezas
-            name: items
+          - { label: "Título de la página", name: title, widget: string, default: Work }
+          - { label: "Frase de ayuda bajo el título", name: intro, widget: string, required: false, hint: "Ej.: Pasa el ratón por un trozo y haz clic para verlo." }
+          - label: Secciones del maniquí
+            name: sections
             widget: list
-            label_singular: Pieza
-            summary: "{{fields.title}} ({{fields.category}})"
+            label_singular: Sección
+            min: 1
+            max: 12
+            summary: "{{fields.title}}"
+            hint: "Entre 1 y 12. Se recomienda entre 4 y 10."
             fields:
-              - { label: Título, name: title, widget: string }
-              - { label: Categoría, name: category, widget: select, options: [Styling, Design] }
-              - { label: Foto, name: image, widget: image, hint: "Mejor vertical (formato 3:4)." }
+              - { label: Título, name: title, widget: string, hint: "Se verá junto a la línea. Mejor corto (2-3 palabras)." }
               - { label: Descripción, name: description, widget: text, required: false }
+              - label: Fotos
+                name: images
+                widget: list
+                label_singular: Foto
+                required: false
+                summary: "{{fields.image}}"
+                field: { label: Foto, name: image, widget: image }
 
   # ---------------------------------------------------------- SERVICIOS
   - name: services
@@ -204,16 +214,16 @@ collections:
               - { label: "Color del nombre de cada servicio", name: item_title, widget: color, required: false, hint: "Vacío = color general" }
               - { label: "Color de las descripciones", name: text, widget: color, required: false, hint: "Vacío = color general" }
               - { label: "Color de los números (vacío = varios colores)", name: numbers, widget: color, required: false, hint: "Vacío = color general" }
-          - label: "Portfolio (Work)"
+          - label: "Portfolio (Work · maniquí)"
             name: work
             widget: object
             collapsed: true
             fields:
               - { label: "Fondo de la página", name: bg, widget: color, required: false, hint: "Vacío = color general" }
               - { label: "Color del título", name: title, widget: color, required: false, hint: "Vacío = color general" }
-              - { label: "Botón de filtro activo", name: filter_active, widget: color, required: false, hint: "Vacío = color general" }
-              - { label: "Etiqueta Styling", name: tag_styling, widget: color, required: false, hint: "Vacío = color general" }
-              - { label: "Etiqueta Design", name: tag_design, widget: color, required: false, hint: "Vacío = color general" }
+              - { label: "Color del trozo al pasar el ratón (y de su título)", name: hover, widget: color, required: false, hint: "Vacío = rosa original" }
+              - { label: "Color de los títulos junto al maniquí", name: labels, widget: color, required: false, hint: "Vacío = color general" }
+              - { label: "Color de las líneas y puntos", name: lines, widget: color, required: false, hint: "Vacío = color general" }
           - label: "Contacto (Contact)"
             name: contact
             widget: object

@@ -1,0 +1,48 @@
+{
+  "title": "Work",
+  "intro": "Hover over a piece of the mannequin and click to see the project.",
+  "sections": [
+    {
+      "title": "Barcelona Fashion Week",
+      "description": "Backstage styling and look preparation during Barcelona Fashion Week.",
+      "images": [
+        "images/placeholders/work-1.svg"
+      ]
+    },
+    {
+      "title": "Golden Hour Editorial",
+      "description": "Personal shoot exploring texture and warm tones at sunset.",
+      "images": [
+        "images/placeholders/work-2.svg"
+      ]
+    },
+    {
+      "title": "Hotel Uniform Collection",
+      "description": "A uniform collection designed for a boutique hotel, balancing comfort, function and brand identity.",
+      "images": [
+        "images/placeholders/work-3.svg"
+      ]
+    },
+    {
+      "title": "Studio Portrait Series",
+      "description": "Wardrobe styling for a natural-light studio portrait series.",
+      "images": [
+        "images/placeholders/work-4.svg"
+      ]
+    },
+    {
+      "title": "Capsule Collection Sketches",
+      "description": "Technical drawings and garment specs from an early-stage capsule collection.",
+      "images": [
+        "images/placeholders/work-5.svg"
+      ]
+    },
+    {
+      "title": "Client Wardrobe Edit",
+      "description": "Before-and-after from a full wardrobe edit and reorganisation.",
+      "images": [
+        "images/placeholders/work-6.svg"
+      ]
+    }
+  ]
+}

@@ -103,43 +103,24 @@ async function renderServices() {
 }
 
 // ---------- Work ----------
-function renderWorkGrid(items) {
-  $('#work-grid').innerHTML = items.map((item) => `
-    <div class="work-item" data-cat="${esc(item.category)}">
-      <img src="${esc(safeUrl(item.image))}" alt="${esc(item.title)}" loading="lazy">
-      <span class="tag">${esc(item.category)}</span>
-      <div class="caption">${esc(item.title)}</div>
-    </div>`).join('');
-}
-
 async function renderWork() {
-  const grid = $('#work-grid');
-  const filters = $('#filters');
-  let items = [];
+  const root = $('#mannequin');
+  let data = {};
   try {
-    items = (await loadJSON('data/work.json')).items || [];
+    data = await loadJSON('data/mannequin.json');
   } catch (e) {
-    grid.innerHTML = '<p class="empty-note">Portfolio is being updated — please check back soon.</p>';
+    root.innerHTML = '<p class="empty-note">Portfolio is being updated — please check back soon.</p>';
     console.error(e);
     return;
   }
-  if (!items.length) {
-    grid.innerHTML = '<p class="empty-note">New work coming soon.</p>';
+  if ($('#work-title') && data.title) $('#work-title').textContent = data.title;
+  if ($('#work-intro')) $('#work-intro').textContent = data.intro || '';
+  const sections = Array.isArray(data.sections) ? data.sections.filter((s) => s && (s.title || s.description || (s.images && s.images.length))) : [];
+  if (typeof window.renderMannequin !== 'function') {
+    root.innerHTML = '<p class="empty-note">Portfolio is being updated — please check back soon.</p>';
     return;
   }
-  const cats = [...new Set(items.map((i) => i.category).filter(Boolean))];
-  filters.innerHTML = ['All', ...cats].map((c, i) =>
-    `<button type="button" data-filter="${esc(c)}" class="${i === 0 ? 'active' : ''}">${esc(c)}</button>`
-  ).join('');
-  renderWorkGrid(items);
-  filters.addEventListener('click', (evt) => {
-    const btn = evt.target.closest('button[data-filter]');
-    if (!btn) return;
-    filters.querySelectorAll('button').forEach((b) => b.classList.remove('active'));
-    btn.classList.add('active');
-    const cat = btn.dataset.filter;
-    renderWorkGrid(cat === 'All' ? items : items.filter((w) => w.category === cat));
-  });
+  window.renderMannequin(root, sections, { esc, safeUrl });
 }
 
 // ---------- Contact ----------
@@ -230,7 +211,7 @@ const SECTION_VARS = {
   home: { bg: '--bg-page', tagline_bg: '--c-tagline-bg', tagline_text: '--c-tagline-text', card_titles: '--c-card-title' },
   about: { bg: '--bg-page', block_bg: '--c-about-block', title: '--c-title', text: '--c-text', quote: '--c-about-quote', accent: '--c-accent' },
   services: { bg: '--bg-page', title: '--c-title', item_title: '--c-service-item', text: '--c-text', numbers: '--c-services-num' },
-  work: { bg: '--bg-page', title: '--c-title', filter_active: '--c-filter-active', tag_styling: '--c-tag-styling', tag_design: '--c-tag-design' },
+  work: { bg: '--bg-page', title: '--c-title', hover: '--c-mq-hover', labels: '--c-mq-label', lines: '--c-mq-line' },
   contact: { bg: '--bg-page', title: '--c-title', labels: '--c-contact-label', text: '--c-text', button: '--c-contact-button' },
 };
 

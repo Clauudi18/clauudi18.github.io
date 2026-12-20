@@ -539,3 +539,104 @@ footer .footer-meta {
 .contact-info p:not(.label):not(.value) { color: var(--c-text, var(--ink)); }
 .work-item .tag { background: var(--rose); }
 .about-copy .pull-quote { color: var(--c-about-quote, var(--burgundy)); }
+
+/* ============================================================
+   Work: maniquí interactivo
+   ============================================================ */
+.work-intro { margin: -0.6em 0 0.6em; color: var(--c-text, var(--ink-60)); max-width: 60ch; }
+.work-intro:empty { display: none; }
+.mannequin { --mq-hover: var(--c-mq-hover, var(--rose)); --mq-label: var(--c-mq-label, var(--burgundy)); --mq-line: var(--c-mq-line, var(--burgundy)); }
+.mq-wrap { max-width: 1000px; margin: 0 auto; }
+.mq-svg { width: 100%; height: auto; display: block; overflow: visible; }
+
+.mq-floor { fill: color-mix(in srgb, var(--burgundy) 22%, transparent); filter: blur(5px); }
+.mq-baseTop { fill: none; stroke: color-mix(in srgb, var(--gold) 70%, white); stroke-width: 1.4; opacity: 0.7; }
+.mq-rim { fill: color-mix(in srgb, var(--tan) 80%, black); stroke: color-mix(in srgb, var(--burgundy) 50%, transparent); stroke-width: 1; }
+.mq-neck { fill: color-mix(in srgb, var(--tan) 78%, var(--cream)); stroke: color-mix(in srgb, var(--burgundy) 45%, transparent); stroke-width: 1.2; }
+.mq-outline { fill: none; stroke: color-mix(in srgb, var(--burgundy) 60%, transparent); stroke-width: 1.6; }
+.mq-inner { fill: none; stroke: rgba(0, 0, 0, 0.28); stroke-width: 7; }
+
+/* trozos */
+.mq-piece { cursor: pointer; outline: none; animation: mq-in 0.7s cubic-bezier(.2,.8,.2,1) both; animation-delay: var(--d, 0ms); }
+.mq-fill { transition: fill 0.28s ease; }
+.mq-c0 { fill: var(--rose-bg); }
+.mq-c1 { fill: color-mix(in srgb, var(--gold) 48%, var(--cream)); }
+.mq-c2 { fill: color-mix(in srgb, var(--tan) 70%, var(--cream)); }
+.mq-c3 { fill: color-mix(in srgb, var(--rose) 38%, var(--cream)); }
+.mq-c4 { fill: color-mix(in srgb, var(--olive) 34%, var(--cream)); }
+.mq-piece.hot .mq-fill, .mq-piece:focus-visible .mq-fill { fill: var(--mq-hover); }
+.mq-seam { fill: none; stroke: color-mix(in srgb, var(--burgundy) 55%, transparent); stroke-width: 2.2; pointer-events: none; stroke-linejoin: round; }
+.mq-stitch { fill: none; stroke: rgba(255, 255, 255, 0.8); stroke-width: 0.9; stroke-dasharray: 3 4; pointer-events: none; }
+.mq-piece.hot .mq-seam { stroke: var(--burgundy); }
+@keyframes mq-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* etiquetas */
+.mq-label { cursor: pointer; }
+.mq-leader { fill: none; stroke: var(--mq-line); stroke-width: 1.2; stroke-opacity: 0.55; transition: stroke-opacity 0.2s, stroke-width 0.2s; }
+.mq-dot { fill: var(--mq-line); stroke: var(--cream); stroke-width: 2; transition: r 0.2s; }
+.mq-text { font-family: var(--font-body); font-size: 20px; fill: var(--mq-label); transition: fill 0.2s; }
+.mq-n { font-family: var(--font-label); font-weight: 700; font-size: 12px; letter-spacing: 0.08em; fill: var(--olive); }
+.mq-label.hot .mq-leader { stroke-opacity: 1; stroke-width: 2; stroke: var(--mq-hover); }
+.mq-label.hot .mq-dot { r: 8; fill: var(--mq-hover); }
+.mq-label.hot .mq-text { fill: var(--mq-hover); }
+.mq-nums { display: none; }
+.mq-num circle { fill: var(--burgundy); stroke: var(--cream); stroke-width: 2; }
+.mq-num text { font-family: var(--font-label); font-weight: 700; font-size: 14px; fill: var(--cream); }
+
+/* lista accesible (visible solo en móvil) */
+.mq-list { list-style: none; margin: 0; padding: 0; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.mq-list button { font: inherit; }
+
+/* ventana emergente */
+.mq-dialog {
+  border: 0; padding: 0; background: var(--cream); color: var(--ink);
+  width: min(94vw, 940px); max-height: 92vh; overflow: auto;
+  border-radius: 6px; box-shadow: 0 30px 80px rgba(58, 17, 25, 0.45);
+}
+.mq-dialog[open] { animation: mq-pop 0.3s cubic-bezier(.2,.8,.2,1); }
+.mq-dialog::backdrop { background: color-mix(in srgb, var(--footer) 72%, transparent); backdrop-filter: blur(3px); }
+@keyframes mq-pop { from { opacity: 0; transform: translateY(18px) scale(0.97); } to { opacity: 1; transform: none; } }
+.mq-close {
+  position: absolute; top: 10px; right: 14px; z-index: 3; width: 40px; height: 40px;
+  border: 0; border-radius: 50%; background: var(--burgundy); color: var(--cream);
+  font-size: 26px; line-height: 1; cursor: pointer;
+}
+.mq-close:hover { background: var(--rose); }
+.mq-dlg-body { display: grid; grid-template-columns: 1.15fr 1fr; gap: 0; }
+.mq-dlg-text { padding: 46px 40px 40px 34px; align-self: center; }
+.mq-dlg-count { font-family: var(--font-label); font-weight: 700; font-size: 0.72rem; letter-spacing: 0.08em; color: var(--olive); margin: 0 0 8px; }
+.mq-dlg-text h2 { font-family: var(--font-script); font-weight: 400; font-size: 3rem; line-height: 1.05; margin: 0 0 14px; color: var(--c-title, var(--rose)); }
+.mq-dlg-desc { white-space: pre-line; margin: 0; color: var(--ink); }
+.mq-gallery { background: var(--cream-deep); min-height: 280px; }
+.mq-main { position: relative; aspect-ratio: 4 / 5; background: var(--cream-deep); }
+.mq-main img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mq-nav {
+  position: absolute; top: 50%; transform: translateY(-50%); width: 38px; height: 38px;
+  border: 0; border-radius: 50%; background: color-mix(in srgb, var(--cream) 88%, transparent);
+  color: var(--burgundy); cursor: pointer; font-size: 15px;
+}
+.mq-nav:hover { background: var(--cream); }
+.mq-prev { left: 10px; } .mq-next { right: 10px; }
+.mq-thumbs { display: flex; gap: 8px; padding: 10px; overflow-x: auto; background: var(--cream-deep); }
+.mq-thumbs button { flex: 0 0 64px; height: 64px; padding: 0; border: 2px solid transparent; background: none; cursor: pointer; opacity: 0.65; }
+.mq-thumbs button.on { border-color: var(--burgundy); opacity: 1; }
+.mq-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mq-gal-empty { aspect-ratio: 4 / 5; display: grid; place-items: center; color: var(--ink-60); font-family: var(--font-label); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* móvil: números sobre el maniquí + lista debajo */
+@media (max-width: 720px) {
+  .mq--narrow .mq-labels { display: none; }
+  .mq--narrow .mq-nums { display: block; }
+  .mq--narrow .mq-list { position: static; width: auto; height: auto; overflow: visible; clip-path: none; margin-top: 18px; display: grid; gap: 8px; }
+  .mq--narrow .mq-list button {
+    width: 100%; text-align: left; cursor: pointer; display: flex; gap: 12px; align-items: baseline;
+    background: var(--cream-deep); border: 0; border-left: 4px solid var(--burgundy); color: var(--ink);
+    padding: 12px 14px; font-size: 1rem;
+  }
+  .mq--narrow .mq-list button:hover { border-left-color: var(--mq-hover); }
+  .mq-li-n { font-family: var(--font-label); font-weight: 700; font-size: 0.72rem; color: var(--olive); }
+  .mq-dlg-body { grid-template-columns: 1fr; }
+  .mq-dlg-text { padding: 24px 22px 28px; }
+  .mq-dlg-text h2 { font-size: 2.4rem; }
+}
+@media (prefers-reduced-motion: reduce) { .mq-piece, .mq-dialog[open] { animation: none; } }
