@@ -12,7 +12,7 @@
   },
   "home": {
     "bg": "",
-    "tagline_bg": "",
+    "tagline_bg": "#ffd4e6",
     "tagline_text": "",
     "card_titles": ""
   },
@@ -34,9 +34,13 @@
   "work": {
     "bg": "",
     "title": "",
+    "pieces": "",
+    "hover": "",
+    "labels": "",
+    "lines": "",
     "filter_active": "",
-    "tag_styling": "",
-    "tag_design": ""
+    "tag_design": "",
+    "tag_styling": ""
   },
   "contact": {
     "bg": "",
