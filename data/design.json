@@ -12,7 +12,7 @@
   },
   "home": {
     "bg": "",
-    "tagline_bg": "#ffe4ea",
+    "tagline_bg": "#fff4ea",
     "tagline_text": "",
     "card_titles": ""
   },
@@ -22,7 +22,9 @@
     "title": "",
     "text": "",
     "quote": "",
-    "accent": ""
+    "accent": "",
+    "pdf_button": "",
+    "pdf_button_text": ""
   },
   "services": {
     "bg": "",
@@ -38,6 +40,8 @@
     "hover": "",
     "labels": "",
     "lines": "",
+    "pdf_button": "",
+    "pdf_button_text": "",
     "filter_active": "",
     "tag_design": "",
     "tag_styling": ""
