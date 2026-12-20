@@ -549,12 +549,18 @@ footer .footer-meta {
 .mq-wrap { max-width: 1000px; margin: 0 auto; }
 .mq-svg { width: 100%; height: auto; display: block; overflow: visible; }
 
-.mq-floor { fill: color-mix(in srgb, var(--burgundy) 22%, transparent); filter: blur(5px); }
-.mq-baseTop { fill: none; stroke: color-mix(in srgb, var(--gold) 70%, white); stroke-width: 1.4; opacity: 0.7; }
-.mq-rim { fill: color-mix(in srgb, var(--tan) 80%, black); stroke: color-mix(in srgb, var(--burgundy) 50%, transparent); stroke-width: 1; }
-.mq-neck { fill: color-mix(in srgb, var(--tan) 78%, var(--cream)); stroke: color-mix(in srgb, var(--burgundy) 45%, transparent); stroke-width: 1.2; }
-.mq-outline { fill: none; stroke: color-mix(in srgb, var(--burgundy) 60%, transparent); stroke-width: 1.6; }
-.mq-inner { fill: none; stroke: rgba(0, 0, 0, 0.28); stroke-width: 7; }
+.mq-rim { fill: color-mix(in srgb, var(--tan) 70%, black); stroke: #4d3212; stroke-width: 1; }
+.mq-rim-hi { fill: none; stroke: #fff3cf; stroke-opacity: 0.55; stroke-width: 1.4; }
+.mq-leg-shadow { fill: none; stroke: #2a0a12; stroke-opacity: 0.25; stroke-width: 12; stroke-linecap: round; transform: translateY(6px); filter: blur(3px); }
+.mq-leg { fill: none; stroke: url(#mq-leg); stroke-width: 9; stroke-linecap: round; }
+.mq-neck { fill: url(#mq-neck-g); stroke: #5a4724; stroke-width: 1; }
+.mq-neck-top { fill: #efe3bd; stroke: #5a4724; stroke-width: 1; }
+.mq-outline { fill: none; stroke: #4a1a24; stroke-opacity: 0.75; stroke-width: 1.6; }
+.mq-inner { fill: none; stroke: rgba(30, 6, 12, 0.34); stroke-width: 9; }
+.mq-tape-band { fill: none; stroke: #F2C14E; stroke-width: 6; stroke-linecap: round; }
+.mq-tape-shadow { fill: none; stroke: #2a0a12; stroke-opacity: 0.3; stroke-width: 16; stroke-linecap: butt; transform: translate(3px, 4px); filter: blur(3px); }
+.mq-tape-body { fill: none; stroke: #F2C14E; stroke-width: 14; stroke-linecap: butt; }
+.mq-tape-ticks { fill: none; stroke: #3a1119; stroke-width: 12; stroke-dasharray: 1 5; stroke-opacity: 0.75; }
 
 /* trozos */
 .mq-piece { cursor: pointer; outline: none; animation: mq-in 0.7s cubic-bezier(.2,.8,.2,1) both; animation-delay: var(--d, 0ms); }
@@ -565,6 +571,11 @@ footer .footer-meta {
 .mq-c3 { fill: color-mix(in srgb, var(--rose) 38%, var(--cream)); }
 .mq-c4 { fill: color-mix(in srgb, var(--olive) 34%, var(--cream)); }
 .mq-piece.hot .mq-fill, .mq-piece:focus-visible .mq-fill { fill: var(--mq-hover); }
+.mq-seam-shadow { fill: none; stroke: #2a0a12; stroke-opacity: 0.38; stroke-width: 6; pointer-events: none; stroke-linejoin: round; }
+.mq-hl { opacity: 0; transition: opacity 0.25s ease; }
+.mq-hl.hot-hl { opacity: 1; }
+.mq-hl-fill { fill: var(--mq-hover); }
+.mq-hl-stitch { fill: none; stroke: rgba(255,255,255,0.85); stroke-width: 1; stroke-dasharray: 3 4; }
 .mq-seam { fill: none; stroke: color-mix(in srgb, var(--burgundy) 55%, transparent); stroke-width: 2.2; pointer-events: none; stroke-linejoin: round; }
 .mq-stitch { fill: none; stroke: rgba(255, 255, 255, 0.8); stroke-width: 0.9; stroke-dasharray: 3 4; pointer-events: none; }
 .mq-piece.hot .mq-seam { stroke: var(--burgundy); }
@@ -640,3 +651,44 @@ footer .footer-meta {
   .mq-dlg-text h2 { font-size: 2.4rem; }
 }
 @media (prefers-reduced-motion: reduce) { .mq-piece, .mq-dialog[open] { animation: none; } }
+
+/* ---- Maniquí: estilo ilustración (tinta + colores planos) ---- */
+.mannequin { --mq-hover: var(--c-mq-hover, var(--gold)); --mq-hover-text: var(--c-mq-hover, color-mix(in srgb, var(--gold) 55%, var(--burgundy))); }
+.mq-c0 { fill: color-mix(in srgb, var(--rose) 48%, var(--rose-bg)); }
+.mq-c1 { fill: color-mix(in srgb, var(--gold) 32%, var(--cream)); }
+.mq-c2 { fill: color-mix(in srgb, var(--rose) 24%, var(--cream)); }
+.mq-c3 { fill: color-mix(in srgb, var(--rose) 62%, var(--rose-bg)); }
+.mq-c4 { fill: color-mix(in srgb, var(--olive) 30%, var(--rose-bg)); }
+.mq-seam { stroke: #25090f; stroke-opacity: 0.8; stroke-width: 1.8; }
+.mq-stitch { stroke: rgba(255,255,255,0.7); stroke-width: 0.8; }
+.mq-piece.hot .mq-seam { stroke: #25090f; stroke-opacity: 1; }
+.mq-shade-img { mix-blend-mode: multiply; opacity: 0.9; }
+.mq-label.hot .mq-leader { stroke: var(--mq-hover-text); }
+.mq-label.hot .mq-dot { fill: var(--mq-hover-text); }
+.mq-label.hot .mq-text { fill: var(--mq-hover-text); }
+
+/* ---- Todos los trozos del mismo color (el del dibujo) ---- */
+.mq-fill, .mq-c0, .mq-c1, .mq-c2, .mq-c3, .mq-c4 { fill: var(--c-mq-piece, #CD989B); }
+.mq-seam { stroke-width: 2.2; stroke-opacity: 0.9; }
+.mq-stitch { stroke: rgba(255,255,255,0.8); stroke-width: 0.9; }
+/* ---- Líneas de las etiquetas más sueltas ---- */
+.mq-leader { stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.mq-ring { fill: none; stroke: var(--mq-line); stroke-opacity: 0.6; stroke-width: 1.2; transition: r 0.2s, stroke-opacity 0.2s; }
+.mq-label.hot .mq-ring { r: 14; stroke-opacity: 1; stroke: var(--mq-hover-text); }
+.mq-tag { transition: transform 0.25s; }
+
+/* ---- Líneas rectas ---- */
+.mq-leader { stroke-linecap: butt; }
+.mq-tick { fill: var(--mq-line); transition: r 0.2s; }
+.mq-label.hot .mq-tick { fill: var(--mq-hover-text); r: 4; }
+
+/* ---- Etiquetas más grandes, líneas de distinto grosor ---- */
+.mq-wrap { max-width: 1120px; }
+.mq-text { font-size: 27px; }
+.mq-n { font-size: 14px; }
+.mq-leader { stroke-width: var(--w, 1.5px); stroke-opacity: 0.7; }
+.mq-label.hot .mq-leader { stroke-width: calc(var(--w, 1.5px) + 1.4px); stroke-opacity: 1; }
+.mq-label.hot .mq-dot { r: 9; }
+
+/* sin marco al volver del popup */
+.mq-svg:focus, .mq-svg:focus-visible, .mq-wrap:focus { outline: none; }

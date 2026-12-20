@@ -41,7 +41,7 @@ collections:
             summary: "{{fields.title}}"
             hint: "Entre 1 y 12. Se recomienda entre 4 y 10."
             fields:
-              - { label: Título, name: title, widget: string, hint: "Se verá junto a la línea. Mejor corto (2-3 palabras)." }
+              - { label: Título, name: title, widget: string, hint: "Se verá junto a la línea. Mejor corto: 2-3 palabras, unas 25 letras como máximo (en el popup se ve entero)." }
               - { label: Descripción, name: description, widget: text, required: false }
               - label: Fotos
                 name: images
@@ -221,6 +221,7 @@ collections:
             fields:
               - { label: "Fondo de la página", name: bg, widget: color, required: false, hint: "Vacío = color general" }
               - { label: "Color del título", name: title, widget: color, required: false, hint: "Vacío = color general" }
+              - { label: "Color del maniquí (todos los trozos)", name: pieces, widget: color, required: false, hint: "Vacío = rosa del dibujo original" }
               - { label: "Color del trozo al pasar el ratón (y de su título)", name: hover, widget: color, required: false, hint: "Vacío = rosa original" }
               - { label: "Color de los títulos junto al maniquí", name: labels, widget: color, required: false, hint: "Vacío = color general" }
               - { label: "Color de las líneas y puntos", name: lines, widget: color, required: false, hint: "Vacío = color general" }

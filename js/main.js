@@ -211,7 +211,7 @@ const SECTION_VARS = {
   home: { bg: '--bg-page', tagline_bg: '--c-tagline-bg', tagline_text: '--c-tagline-text', card_titles: '--c-card-title' },
   about: { bg: '--bg-page', block_bg: '--c-about-block', title: '--c-title', text: '--c-text', quote: '--c-about-quote', accent: '--c-accent' },
   services: { bg: '--bg-page', title: '--c-title', item_title: '--c-service-item', text: '--c-text', numbers: '--c-services-num' },
-  work: { bg: '--bg-page', title: '--c-title', hover: '--c-mq-hover', labels: '--c-mq-label', lines: '--c-mq-line' },
+  work: { bg: '--bg-page', title: '--c-title', pieces: '--c-mq-piece', hover: '--c-mq-hover', labels: '--c-mq-label', lines: '--c-mq-line' },
   contact: { bg: '--bg-page', title: '--c-title', labels: '--c-contact-label', text: '--c-text', button: '--c-contact-button' },
 };
 

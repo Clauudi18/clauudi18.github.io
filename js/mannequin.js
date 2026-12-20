@@ -11,15 +11,11 @@
   'use strict';
 
   const CX = 500;                 // eje central del maniquí
-  const TOP = 122, HEM = 600;     // altura del torso (de cuello a bajo)
-  const BBOX = { x0: 280, x1: 720, y0: 90, y1: 650 };
-
-  // Mitad derecha del contorno (desplazamiento desde el eje, y). Se refleja para la izquierda.
-  const HALF = [
-    [36, 122], [72, 137], [128, 154], [170, 176], [182, 206],
-    [177, 262], [172, 318], [158, 372], [128, 428], [124, 452],
-    [146, 514], [158, 596],
-  ];
+  const TOP = 112, HEM = 662;     // altura del torso (de la base del cuello al bajo)
+  const BBOX = { x0: 330, x1: 670, y0: 20, y1: 690 };
+  // Contorno del busto (trazado de la ilustración elegida)
+  const SIL_D = 'M481,44 L473,48 L466,55 L463,61 L460,86 L457,95 L450,103 L436,111 L427,113 L422,116 L411,119 L406,122 L392,126 L390,128 L381,131 L375,137 L371,145 L371,167 L375,186 L381,199 L382,205 L388,217 L394,225 L395,246 L398,263 L405,278 L410,284 L411,290 L415,298 L416,305 L426,335 L426,340 L432,367 L431,374 L426,388 L401,428 L387,458 L386,464 L381,476 L381,481 L378,491 L376,509 L376,527 L382,574 L385,582 L392,614 L399,635 L412,647 L437,653 L442,652 L456,655 L486,657 L492,663 L499,666 L506,667 L519,664 L528,656 L570,652 L595,646 L606,636 L610,628 L618,599 L618,593 L624,571 L624,562 L628,539 L628,513 L626,500 L617,464 L614,459 L611,449 L601,428 L576,385 L575,360 L579,344 L579,339 L584,324 L585,316 L589,306 L590,298 L595,284 L601,276 L607,264 L611,248 L609,221 L612,217 L613,212 L617,205 L618,199 L623,189 L629,165 L629,151 L626,143 L617,133 L612,130 L568,114 L554,107 L545,100 L542,93 L540,82 L539,62 L535,54 L529,48 L520,44 Z';
+  const IMG = { x: 350, y: 30, w: 306, h: 824 };   // capas de dibujo (líneas y sombra)
 
   const NS = 'http://www.w3.org/2000/svg';
   const svgEl = (name, attrs = {}, parent) => {
@@ -30,30 +26,7 @@
   };
   const f1 = (n) => Math.round(n * 10) / 10;
 
-  // ---------- Contorno suave (Catmull-Rom -> Bézier) ----------
-  function smoothThrough(pts) {
-    let d = '';
-    for (let i = 0; i < pts.length - 1; i++) {
-      const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
-      const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
-      const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
-      d += ` C${f1(c1[0])},${f1(c1[1])} ${f1(c2[0])},${f1(c2[1])} ${f1(p2[0])},${f1(p2[1])}`;
-    }
-    return d;
-  }
-
-  function silhouettePath() {
-    const right = HALF.map(([dx, y]) => [CX + dx, y]);
-    const left = HALF.map(([dx, y]) => [CX - dx, y]);
-    const rightUp = right.slice().reverse();
-    let d = `M${left[0][0]},${left[0][1]}`;
-    d += smoothThrough(left);
-    const bl = left[left.length - 1], br = right[right.length - 1];
-    d += ` Q${CX},${HEM + 24} ${br[0]},${br[1]}`;
-    d += smoothThrough(rightUp);
-    d += ` Q${CX},${TOP - 8} ${left[0][0]},${left[0][1]} Z`;
-    return d;
-  }
+  function silhouettePath() { return SIL_D; }
 
   // ---------- Aleatorio con semilla (misma distribución para el mismo número) ----------
   function rng(seed) {
@@ -126,7 +99,7 @@
   // ---------- Reparto automático de las semillas ----------
   function makeSeeds(n, trial, sil, ctx) {
     const r = rng(n * 7919 + trial * 104729 + 17);
-    const rows = Math.max(1, Math.min(5, Math.round(Math.sqrt(n * 1.2))));
+    const rows = Math.max(1, Math.min(6, Math.round(Math.sqrt(n * 1.9))));
     const rowW = Array.from({ length: rows }, () => 0.72 + r() * 0.6);
     const sum = rowW.reduce((a, b) => a + b, 0);
     const h = HEM - TOP - 6;
@@ -202,14 +175,14 @@
     if (lines.length > maxLines) {
       const rest = lines.slice(maxLines - 1).join(' ');
       lines.length = maxLines - 1;
-      lines.push(rest.length > max + 3 ? rest.slice(0, max + 2).trimEnd() + '…' : rest);
+      lines.push(rest.length > max ? rest.slice(0, max - 1).trimEnd() + '…' : rest);
     }
     return lines;
   }
 
   function spread(items, gap, minY, maxY) {
-    items.sort((a, b) => a.ay - b.ay);
-    items.forEach((it) => { it.ly = Math.min(maxY, Math.max(minY, it.ay)); });
+    items.sort((a, b) => a.want - b.want);
+    items.forEach((it) => { it.ly = Math.min(maxY, Math.max(minY, it.want)); });
     for (let k = 1; k < items.length; k++) items[k].ly = Math.max(items[k].ly, items[k - 1].ly + gap);
     for (let k = items.length - 2; k >= 0; k--) items[k].ly = Math.min(items[k].ly, items[k + 1].ly - gap);
     for (let k = 1; k < items.length; k++) items[k].ly = Math.max(items[k].ly, items[k - 1].ly + gap);
@@ -343,7 +316,7 @@
     });
 
     // ----- SVG -----
-    const WIDE = '96 20 808 790', NARROW = '300 36 400 764';
+    const WIDE = '-24 10 1048 870', NARROW = '338 10 324 870';
     const svg = svgEl('svg', { class: 'mq-svg', viewBox: WIDE, role: 'group', 'aria-label': 'Interactive mannequin: choose a section' });
     const defs = svgEl('defs', {}, svg);
     svgEl('path', { id: 'mq-sil', d: silD }, defs);
@@ -354,29 +327,16 @@
       const g = svgEl(attrs.r ? 'radialGradient' : 'linearGradient', Object.assign({ id, gradientUnits: 'userSpaceOnUse' }, attrs), defs);
       stops.forEach(([o, c, op]) => svgEl('stop', { offset: o, 'stop-color': c, 'stop-opacity': op }, g));
     };
-    grad('mq-shade-x', { x1: 318, y1: 0, x2: 682, y2: 0 }, [
-      ['0%', '#000', 0.34], ['15%', '#000', 0.08], ['33%', '#fff', 0.2], ['47%', '#fff', 0.03],
-      ['72%', '#000', 0.04], ['100%', '#000', 0.3]]);
-    grad('mq-shade-y', { x1: 0, y1: TOP, x2: 0, y2: HEM }, [
-      ['0%', '#fff', 0.14], ['35%', '#fff', 0], ['100%', '#000', 0.14]]);
-    grad('mq-bust-l', { cx: CX - 76, cy: 322, r: 88 }, [['0%', '#fff', 0.34], ['100%', '#fff', 0]]);
-    grad('mq-bust-r', { cx: CX + 80, cy: 330, r: 84 }, [['0%', '#fff', 0.16], ['100%', '#fff', 0]]);
-    grad('mq-waist', { x1: 0, y1: 410, x2: 0, y2: 470 }, [['0%', '#000', 0], ['55%', '#000', 0.16], ['100%', '#000', 0]]);
-    grad('mq-metal', { x1: 480, y1: 0, x2: 520, y2: 0 }, [
-      ['0%', '#6b4a22', 1], ['35%', '#f1d38b', 1], ['100%', '#5a3c19', 1]]);
-    grad('mq-base', { x1: 0, y1: 740, x2: 0, y2: 790 }, [['0%', '#7a5a2e', 1], ['100%', '#2e1a0d', 1]]);
-    grad('mq-knob', { cx: 496, cy: 46, r: 14 }, [['0%', '#fff0c4', 1], ['100%', '#b8832f', 1]]);
+    const lift = svgEl('filter', { id: 'mq-lift', x: '-30%', y: '-30%', width: '160%', height: '160%' }, defs);
+    svgEl('feDropShadow', { dx: 0, dy: 6, stdDeviation: 6, 'flood-color': '#2a0a12', 'flood-opacity': 0.5 }, lift);
+    grad('mq-glow', { cx: CX, cy: 380, r: 330 }, [['0%', '#e6ccd0', 0.85], ['55%', '#e6ccd0', 0.3], ['100%', '#e6ccd0', 0]]);
+    grad('mq-floor-g', { cx: 508, cy: 810, r: 190 }, [['0%', '#3a1119', 0.28], ['100%', '#3a1119', 0]]);
 
-    // suelo, soporte, base
-    svgEl('ellipse', { cx: CX, cy: 776, rx: 168, ry: 16, class: 'mq-floor' }, svg);
-    svgEl('ellipse', { cx: CX, cy: 762, rx: 118, ry: 22, fill: 'url(#mq-base)' }, svg);
-    svgEl('ellipse', { cx: CX, cy: 758, rx: 118, ry: 20, class: 'mq-baseTop' }, svg);
-    svgEl('rect', { x: CX - 8, y: 612, width: 16, height: 150, fill: 'url(#mq-metal)' }, svg);
-    svgEl('ellipse', { cx: CX, cy: 624, rx: 30, ry: 7, fill: 'url(#mq-base)' }, svg);
-    // borde inferior del torso (aro)
-    svgEl('path', { d: `M${CX - 158},${HEM - 4} Q${CX},${HEM + 24} ${CX + 158},${HEM - 4} L${CX + 160},${HEM + 12} Q${CX},${HEM + 42} ${CX - 160},${HEM + 12} Z`, class: 'mq-rim' }, svg);
+    // fondo de taller: luz suave y suelo
+    svgEl('circle', { cx: CX, cy: 380, r: 330, fill: 'url(#mq-glow)' }, svg);
+    svgEl('ellipse', { cx: 508, cy: 812, rx: 190, ry: 20, fill: 'url(#mq-floor-g)' }, svg);
 
-    // piezas (recortadas por el contorno)
+    // piezas (recortadas por el contorno del busto)
     const pieces = svgEl('g', { 'clip-path': 'url(#mq-clip)' }, svg);
     const hit = svgEl('g', { class: 'mq-pieces' }, pieces);
     cells.forEach((c) => {
@@ -385,22 +345,20 @@
         'aria-label': sections[c.i].title || `Section ${c.i + 1}`,
         style: `--d:${c.i * 70}ms`,
       }, hit);
-      svgEl('path', { d: c.d, class: `mq-fill mq-c${c.col}` }, g);
+      svgEl('path', { d: c.d, class: 'mq-fill' }, g);
       svgEl('path', { d: c.d, class: 'mq-seam' }, g);
       svgEl('path', { d: c.d, class: 'mq-stitch' }, g);
     });
-    // volumen
-    const shade = svgEl('g', { 'pointer-events': 'none' }, pieces);
-    [['mq-shade-x'], ['mq-shade-y'], ['mq-bust-l'], ['mq-bust-r'], ['mq-waist']].forEach(([id]) =>
-      svgEl('rect', { x: BBOX.x0, y: BBOX.y0, width: BBOX.x1 - BBOX.x0, height: BBOX.y1 - BBOX.y0, fill: `url(#${id})` }, shade));
-    svgEl('path', { d: silD, class: 'mq-inner', 'pointer-events': 'none' }, pieces);
-    svgEl('path', { d: silD, class: 'mq-outline', 'pointer-events': 'none' }, svg);
-
-    // cuello y pomo
-    svgEl('path', { d: `M${CX - 33},${TOP + 8} C${CX - 36},${TOP - 14} ${CX - 28},${TOP - 34} ${CX - 22},${TOP - 42} L${CX + 22},${TOP - 42} C${CX + 28},${TOP - 34} ${CX + 36},${TOP - 14} ${CX + 33},${TOP + 8} Q${CX},${TOP + 20} ${CX - 33},${TOP + 8} Z`, class: 'mq-neck' }, svg);
-    svgEl('path', { d: `M${CX - 33},${TOP + 8} C${CX - 36},${TOP - 14} ${CX - 28},${TOP - 34} ${CX - 22},${TOP - 42} L${CX - 4},${TOP - 42} C${CX - 12},${TOP - 24} ${CX - 14},${TOP - 4} ${CX - 12},${TOP + 14} Q${CX - 24},${TOP + 14} ${CX - 33},${TOP + 8} Z`, fill: '#fff', opacity: 0.18, 'pointer-events': 'none' }, svg);
-    svgEl('rect', { x: CX - 5, y: TOP - 62, width: 10, height: 22, fill: 'url(#mq-metal)' }, svg);
-    svgEl('circle', { cx: CX, cy: TOP - 72, r: 14, fill: 'url(#mq-knob)' }, svg);
+    // trozo "levantado" al pasar el ratón (proyecta sombra sobre los vecinos)
+    const hl = svgEl('g', { 'pointer-events': 'none' }, pieces);
+    cells.forEach((c) => {
+      const g = svgEl('g', { class: 'mq-hl', 'data-hl': c.i }, hl);
+      svgEl('path', { d: c.d, filter: 'url(#mq-lift)', class: 'mq-hl-fill' }, g);
+      svgEl('path', { d: c.d, class: 'mq-hl-stitch' }, g);
+    });
+    // sombra suave del dibujo original y línea de tinta por encima
+    svgEl('image', { href: 'images/mannequin-shade.png', x: IMG.x, y: IMG.y, width: IMG.w, height: IMG.h, class: 'mq-shade-img', 'pointer-events': 'none' }, svg);
+    svgEl('image', { href: 'images/mannequin-lines.png', x: IMG.x, y: IMG.y, width: IMG.w, height: IMG.h, class: 'mq-lines-img', 'pointer-events': 'none' }, svg);
 
     // etiquetas (escritorio) y números (móvil)
     const edgeAt = (y, dir) => {
@@ -412,28 +370,61 @@
     [...cells].sort((a, b) => a.ax - b.ax).forEach((c, k) =>
       (k < Math.floor(n / 2) ? left : right).push({ c, ay: c.ay }));
     // si hay centrados, equilibra: los n pares van a cada lado
-    spread(left, 64, 138, 650);
-    spread(right, 64, 138, 650);
+    // altura deseada = altura del punto + un desnivel distinto para cada una (rectas con distinta inclinación)
+    const LEN = [0, 34, 84, 18, 72, 52];
+    const WID = [1.1, 2.6, 1.6, 3.2, 1.3, 2.2];   // grosores distintos
+    const DY = [-70, 36, -18, 64, -42, 20, 78, -30];
+    [left, right].forEach((arr, side) => {
+      arr.sort((a, b) => a.ay - b.ay);
+      const cy = arr.reduce((t, it) => t + it.ay, 0) / (arr.length || 1);
+      // los títulos conservan el orden y la altura aproximada de su punto, con distinta inclinación
+      arr.forEach((it, k) => { it.want = cy + (it.ay - cy) * 0.8 + DY[(k * 3 + side * 2) % DY.length] * 0.6; });
+      spread(arr, 96, 120, 712);
+      // huecos de etiqueta (altura y distancia propias de cada uno) y reparto que evite cruces de líneas
+      const dir = side === 0 ? -1 : 1, offset = side === 0 ? 0 : 2;
+      arr.sort((a, b) => a.ly - b.ly);
+      const slots = arr.map((it, k) => ({ y: it.ly, x: CX + dir * (170 + LEN[(k + offset) % LEN.length]), w: WID[(k * 5 + offset + 1) % WID.length] }));
+      const ccw = (a, b, c) => (c[1] - a[1]) * (b[0] - a[0]) > (b[1] - a[1]) * (c[0] - a[0]);
+      const cross = (p1, p2, p3, p4) => ccw(p1, p3, p4) !== ccw(p2, p3, p4) && ccw(p1, p2, p3) !== ccw(p1, p2, p4);
+      const count = () => {
+        let t = 0;
+        for (let i = 0; i < arr.length; i++) for (let j = i + 1; j < arr.length; j++) {
+          if (cross([arr[i].c.ax, arr[i].c.ay], [slots[i].x, slots[i].y], [arr[j].c.ax, arr[j].c.ay], [slots[j].x, slots[j].y])) t++;
+        }
+        return t;
+      };
+      let best = count();
+      for (let pass = 0; pass < 8 && best > 0; pass++) {
+        let improved = false;
+        for (let i = 0; i < arr.length; i++) for (let j = i + 1; j < arr.length; j++) {
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+          const t = count();
+          if (t < best) { best = t; improved = true; } else [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        if (!improved) break;
+      }
+      arr.forEach((it, k) => { it.ly = slots[k].y; it.cx = slots[k].x; it.w = slots[k].w; });
+    });
 
     const labels = svgEl('g', { class: 'mq-labels' }, svg);
     const nums = svgEl('g', { class: 'mq-nums' }, svg);
-    const place = (arr, dir) => arr.forEach(({ c, ly }) => {
+    // Todas las líneas son rectas: cada etiqueta cae a distinta distancia y altura,
+    // así que cada línea tiene su propia dirección y su propio largo.
+    const place = (arr, dir) => arr.forEach(({ c, ly, cx, w }, k) => {
       const sec = sections[c.i];
       const num = String(c.i + 1).padStart(2, '0');
-      const edge = edgeAt(c.ay, dir);
-      const bx = edge + dir * 20;
-      const cx2 = CX + dir * 208;          // donde empieza el texto
-      const endX = cx2 + dir * 192;
+      const cx2 = cx;   // donde termina la línea
+      const ax = c.ax, ay = c.ay;
       const g = svgEl('g', { class: 'mq-label', 'data-i': c.i, 'aria-hidden': 'true' }, labels);
-      svgEl('path', {
-        class: 'mq-leader',
-        d: `M${f1(c.ax)},${f1(c.ay)} L${f1(bx)},${f1(c.ay)} L${f1(cx2)},${f1(ly)} L${endX},${f1(ly)}`,
-      }, g);
-      svgEl('circle', { class: 'mq-dot', cx: f1(c.ax), cy: f1(c.ay), r: 5 }, g);
-      const lines = wrap(sec.title || `Section ${c.i + 1}`, 15, 2);
-      const t = svgEl('text', { class: 'mq-text', x: cx2 + dir * 10, y: f1(ly - 9 - (lines.length - 1) * 24), 'text-anchor': dir < 0 ? 'end' : 'start' }, g);
+      svgEl('path', { class: 'mq-leader', d: `M${f1(ax)},${f1(ay)} L${f1(cx2)},${f1(ly)}`, style: `--w:${w}px` }, g);
+      svgEl('circle', { class: 'mq-tick', cx: f1(cx2), cy: f1(ly), r: f1(2.4 + w * 0.7) }, g);
+      if ((k + (dir < 0 ? 0 : 2)) % 2 === 0) svgEl('circle', { class: 'mq-ring', cx: f1(ax), cy: f1(ay), r: 10 }, g);
+      svgEl('circle', { class: 'mq-dot', cx: f1(ax), cy: f1(ay), r: f1(4 + w * 0.8) }, g);
+      const tag = svgEl('g', { class: 'mq-tag' }, g);
+      const lines = wrap(sec.title || `Section ${c.i + 1}`, 13, 2);
+      const t = svgEl('text', { class: 'mq-text', x: cx2 + dir * 12, y: f1(ly + 9 - (lines.length - 1) * 15), 'text-anchor': dir < 0 ? 'end' : 'start' }, tag);
       lines.forEach((ln, k) => {
-        const ts = svgEl('tspan', { x: cx2 + dir * 10, dy: k ? 24 : 0 }, t);
+        const ts = svgEl('tspan', { x: cx2 + dir * 12, dy: k ? 30 : 0 }, t);
         if (k === 0) {
           const nn = svgEl('tspan', { class: 'mq-n' }, ts);
           nn.textContent = num + '\u2002';
@@ -464,18 +455,27 @@
     root.appendChild(list);
 
     const dialog = buildDialog(root, helpers);
+    let closedAt = 0;
+    root.querySelector('dialog').addEventListener('close', () => {
+      closedAt = Date.now();
+      const ae = document.activeElement;
+      // con ratón: se apaga el resaltado; con teclado: se mantiene solo en el trozo enfocado
+      setHot(ae && ae.matches && ae.matches('.mq-piece:focus-visible') ? ae.dataset.i : null);
+    });
     const open = (i) => dialog.open(sections[i], i, n);
 
     // hover / foco: resalta trozo + etiqueta
     const setHot = (i) => {
       root.querySelectorAll('.hot').forEach((el) => el.classList.remove('hot'));
+      root.querySelectorAll('.hot-hl').forEach((el) => el.classList.remove('hot-hl'));
       if (i === null) return;
       root.querySelectorAll(`[data-i="${i}"]`).forEach((el) => el.classList.add('hot'));
+      root.querySelectorAll(`[data-hl="${i}"]`).forEach((el) => el.classList.add('hot-hl'));
     };
     const idOf = (e) => { const el = e.target.closest && e.target.closest('[data-i]'); return el ? el.dataset.i : null; };
     svg.addEventListener('pointerover', (e) => { const i = idOf(e); if (i !== null) setHot(i); });
     svg.addEventListener('pointerleave', () => setHot(null));
-    svg.addEventListener('focusin', (e) => { const i = idOf(e); if (i !== null) setHot(i); });
+    svg.addEventListener('focusin', (e) => { if (Date.now() - closedAt < 600) return; const i = idOf(e); if (i !== null) setHot(i); });
     svg.addEventListener('focusout', () => setHot(null));
     svg.addEventListener('click', (e) => { const i = idOf(e); if (i !== null) open(+i); });
     svg.addEventListener('keydown', (e) => {
