@@ -1,32 +1,51 @@
 {
   "title": "About…",
+  "title_es": "Sobre mí…",
   "photo": "/images/uploads/_DSC0843-1.jpeg",
   "paragraphs": [
     "Hi! I'm a fashion enthusiast originally from Barcelona, Spain. I studied Fashion Design and Fashion Styling in both Barcelona and Milan, where I had the opportunity to develop my creativity, technical skills, and understanding of the fashion industry from an international perspective.",
     "I am currently based in Linköping, Sweden, where I am working while continuing to grow professionally within the fashion industry. I am passionate about fashion, styling, creativity, travelling, and discovering new cultures. I also enjoy learning languages and believe that experiencing different countries and perspectives is a constant source of inspiration for my work."
   ],
+  "paragraphs_es": [
+    "¡Hola! Soy una apasionada de la moda, originaria de Barcelona, España. Estudié Diseño de Moda y Estilismo de Moda tanto en Barcelona como en Milán, donde tuve la oportunidad de desarrollar mi creatividad, mis habilidades técnicas y mi comprensión de la industria de la moda desde una perspectiva internacional.",
+    "Actualmente vivo en Linköping, Suecia, donde trabajo mientras sigo creciendo profesionalmente dentro de la industria de la moda. Me apasionan la moda, el estilismo, la creatividad, viajar y descubrir nuevas culturas. También disfruto aprendiendo idiomas y creo que vivir en distintos países y conocer otras perspectivas es una fuente constante de inspiración para mi trabajo."
+  ],
   "quote": "My goal is to create authentic, thoughtful, and visually compelling fashion — helping people and brands express their identity through style and design.",
+  "quote_es": "Mi objetivo es crear moda auténtica, cuidada y visualmente atractiva, ayudando a personas y marcas a expresar su identidad a través del estilo y el diseño.",
   "experience_title": "Experience",
+  "experience_title_es": "Experiencia",
   "experience": [
     {
       "role": "Fashion Design & Styling Intern",
+      "role_es": "Becaria de Diseño y Estilismo de Moda",
       "company": "The Label Edition",
-      "description": "During my internship at The Label Edition, I gained hands-on experience in the fashion industry by supporting the design and production process, assisting with garment development, and collaborating with the creative team. I also worked as a stylist during Barcelona Fashion Week, helping to prepare looks and ensuring every outfit reflected the brand's vision throughout the event."
+      "company_es": "The Label Edition",
+      "description": "During my internship at The Label Edition, I gained hands-on experience in the fashion industry by supporting the design and production process, assisting with garment development, and collaborating with the creative team. I also worked as a stylist during Barcelona Fashion Week, helping to prepare looks and ensuring every outfit reflected the brand's vision throughout the event.",
+      "description_es": "Durante mis prácticas en The Label Edition adquirí experiencia directa en la industria de la moda, apoyando el proceso de diseño y producción, colaborando en el desarrollo de prendas y trabajando con el equipo creativo. También trabajé como estilista durante la Barcelona Fashion Week, ayudando a preparar los looks y asegurando que cada conjunto reflejara la visión de la marca a lo largo del evento."
     },
     {
       "role": "Fashion Designer",
+      "role_es": "Diseñadora de moda",
       "company": "TROT & trottinete",
-      "description": "Worked as a Uniform Fashion Designer in Portugal during the summer season, contributing to the design and development of hotel uniforms and adapting designs to the specific needs of different hospitality sectors."
+      "company_es": "TROT & trottinete",
+      "description": "Worked as a Uniform Fashion Designer in Portugal during the summer season, contributing to the design and development of hotel uniforms and adapting designs to the specific needs of different hospitality sectors.",
+      "description_es": "Trabajé como diseñadora de uniformes en Portugal durante la temporada de verano, contribuyendo al diseño y desarrollo de uniformes de hotel y adaptando los diseños a las necesidades específicas de distintos sectores de la hostelería."
     },
     {
       "role": "Costume Designer",
+      "role_es": "Diseñadora de vestuario",
       "company": "Theater",
-      "description": "La flauta mágica (Theatrical Production, Barcelona). Responsible for garment design and construction, developing costume proposals tailored to the characters and the overall aesthetic of the production."
+      "company_es": "Teatro",
+      "description": "La flauta mágica (Theatrical Production, Barcelona). Responsible for garment design and construction, developing costume proposals tailored to the characters and the overall aesthetic of the production.",
+      "description_es": "La flauta mágica (producción teatral, Barcelona). Responsable del diseño y la confección de las prendas, desarrollando propuestas de vestuario adaptadas a los personajes y a la estética general de la producción."
     },
     {
       "role": "Costume Designer",
+      "role_es": "Diseñadora de vestuario",
       "company": "VideoClip",
-      "description": "Conceptualisation and creation of looks for a music video, including garment selection, development of visual concepts and styling adaptations."
+      "company_es": "Videoclip",
+      "description": "Conceptualisation and creation of looks for a music video, including garment selection, development of visual concepts and styling adaptations.",
+      "description_es": "Conceptualización y creación de looks para un videoclip, incluyendo la selección de prendas, el desarrollo de conceptos visuales y adaptaciones de estilismo."
     }
   ]
 }

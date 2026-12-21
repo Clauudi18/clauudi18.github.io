@@ -2,27 +2,37 @@
   "items": [
     {
       "title": "Personal Shopper",
+      "title_es": "Personal Shopper",
       "description": "One-to-one shopping sessions built around your body, your budget, and the life you actually lead, not a trend list.",
+      "description_es": "Sesiones de compras personalizadas, pensadas para tu cuerpo, tu presupuesto y la vida que realmente llevas, no una lista de tendencias.",
       "image": "/images/uploads/IMG_1418.jpeg"
     },
     {
       "title": "Wardrobe Edit",
+      "title_es": "Revisión de armario",
       "description": "A full closet reset: what to keep, what to let go, and what's genuinely missing, so every piece earns its place.",
+      "description_es": "Un reseteo completo del armario: qué conservar, qué dejar ir y qué falta realmente, para que cada prenda se gane su lugar.",
       "image": "/images/uploads/IMG_1414.jpeg"
     },
     {
       "title": "Body Morphology Study",
+      "title_es": "Estudio de morfología corporal",
       "description": "A guided analysis of your shape and proportions, turned into practical rules you can use for every future purchase. Available via FaceTime.",
+      "description_es": "Un análisis guiado de tu figura y tus proporciones, convertido en reglas prácticas que podrás usar en cada compra futura. Disponible por FaceTime.",
       "image": "/images/uploads/IMG_1423.jpeg"
     },
     {
       "title": "Event Styling",
+      "title_es": "Estilismo para eventos",
       "description": "From weddings to work galas, a look built for the occasion, the venue, and how you want to feel walking in.",
+      "description_es": "Desde bodas hasta galas de trabajo, un look pensado para la ocasión, el lugar y cómo quieres sentirte al entrar.",
       "image": "/images/uploads/IMG_1420.jpeg"
     },
     {
       "title": "Shooting Stylist",
+      "title_es": "Estilista para shootings",
       "description": "On-set styling for editorial, campaign, or personal shoots, concept, garments, fittings, and continuity on the day.",
+      "description_es": "Estilismo en set para editoriales, campañas o sesiones personales: concepto, prendas, pruebas y continuidad el día del rodaje.",
       "image": "/images/uploads/IMG_3758.jpeg"
     }
   ]

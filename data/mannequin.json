@@ -1,16 +1,21 @@
 {
   "title": "Work",
+  "title_es": "Trabajos",
   "intro": "Hover over a piece of the mannequin and click to see the project.",
+  "intro_es": "Pasa el ratón por una pieza del maniquí y haz clic para ver el proyecto.",
   "sections": [
     {
       "title": "False Reverie",
+      "title_es": "False Reverie",
       "description": "False Reverie was developed as my final project for the Fashion Styling and Fashion Design course at the Accademia di Belle Arti di Brera in Milan, under the mentorship of fashion designer Francesca Liberatore.\n\nThe project explores the thin line between dreams and reality, drawing inspiration from vivid dreams that feel so real they become difficult to distinguish from reality, blurring the boundaries between what is experienced and what is imagined.",
+      "description_es": "False Reverie nació como mi proyecto final del curso de Estilismo y Diseño de Moda en la Accademia di Belle Arti di Brera de Milán, bajo la tutoría de la diseñadora de moda Francesca Liberatore.\n\nEl proyecto explora la fina línea entre los sueños y la realidad, inspirándose en sueños tan vívidos y reales que resultan difíciles de distinguir de la realidad, difuminando los límites entre lo vivido y lo imaginado.",
       "images": [
         "/images/uploads/22677.jpeg"
       ],
       "pdfs": [
         {
           "label": "",
+          "label_es": "",
           "file": "/images/uploads/False Reverie web.pdf",
           "link": ""
         }
@@ -18,13 +23,16 @@
     },
     {
       "title": "Inherited Submission",
+      "title_es": "Inherited Submission",
       "description": "This is an independent project exploring the historical and ongoing subordination of women and how they continue to be treated as an inferior gender. Through fashion, the collection aims to expose the inequalities, expectations and struggles women face, particularly those that have been normalised and disguised as an ordinary part of everyday life.",
+      "description_es": "Un proyecto independiente que explora la subordinación histórica y actual de las mujeres y cómo siguen siendo tratadas como un género inferior. A través de la moda, la colección pretende dejar al descubierto las desigualdades, las expectativas y las luchas a las que se enfrentan las mujeres, en especial las que se han normalizado y disfrazado de parte ordinaria de la vida cotidiana.",
       "images": [
         "/images/uploads/IMG_1371.jpeg"
       ],
       "pdfs": [
         {
           "label": "",
+          "label_es": "",
           "file": "/images/uploads/Inherited submission.pdf",
           "link": ""
         }
@@ -32,13 +40,16 @@
     },
     {
       "title": "Shattered Silence",
+      "title_es": "Shattered Silence",
       "description": "A styling project exploring female adolescence and the impact of society’s beauty standards on young women. It focuses on the pressure to fit certain ideals, the insecurities these expectations create, and how they shape the way girls perceive themselves, their bodies and their identity during such a defining stage of life.",
+      "description_es": "Un proyecto de estilismo que explora la adolescencia femenina y el impacto de los cánones de belleza de la sociedad en las jóvenes. Se centra en la presión por encajar en ciertos ideales, las inseguridades que esas expectativas generan y cómo moldean la forma en que las chicas se perciben a sí mismas, su cuerpo y su identidad en una etapa tan decisiva de la vida.",
       "images": [
         "/images/uploads/cb7f2b40-5436-44b6-8f3b-7f3207efb60c.jpeg"
       ],
       "pdfs": [
         {
           "label": "",
+          "label_es": "",
           "file": "/images/uploads/Shattered Silence Edito.pdf",
           "link": ""
         }
@@ -46,7 +57,9 @@
     },
     {
       "title": "Hue Ruins",
+      "title_es": "Hue Ruins",
       "description": "A fashion design project developed as part of my Fashion Styling course, consisting of three looks: womenswear, menswear and childrenswear. Each design includes at least three garments and accessories, combining two 2024/2025 fashion trends: intense colours and the emerging survival trend.\n\nI deliberately chose these contrasting trends to challenge myself to bring two very different aesthetics together: the survival trend, characterised by earthy and neutral tones, and the bold, vibrant colours trend. The aim was to create three distinctive designs that successfully merge both influences into a cohesive concept.",
+      "description_es": "Un proyecto de diseño de moda desarrollado como parte de mi curso de Estilismo de Moda, formado por tres looks: ropa de mujer, de hombre e infantil. Cada diseño incluye al menos tres prendas y accesorios, combinando dos tendencias de moda 2024/2025: los colores intensos y la emergente tendencia survival.\n\nElegí deliberadamente estas tendencias contrastadas para retarme a unir dos estéticas muy distintas: la tendencia survival, caracterizada por tonos tierra y neutros, y la de colores vivos y atrevidos. El objetivo era crear tres diseños distintivos que fusionaran con éxito ambas influencias en un concepto coherente.",
       "images": [
         "/images/uploads/IMG_1425.jpeg"
       ],
@@ -54,7 +67,9 @@
     },
     {
       "title": "Stylist The Label Edition",
+      "title_es": "Estilista The Label Edition",
       "description": "Professional styling work for The Label Edition’s Spring/Summer 2025 campaign photoshoot, contributing to the creation and coordination of looks to visually represent the collection and bring the brand’s creative vision to life.",
+      "description_es": "Trabajo de estilismo profesional para la sesión de fotos de la campaña Primavera/Verano 2025 de The Label Edition, contribuyendo a la creación y coordinación de los looks para representar visualmente la colección y dar vida a la visión creativa de la marca.",
       "images": [
         "/images/uploads/SS-25 Raisha-Ezra Shirt Biarritz-11972.jpg",
         "/images/uploads/SS-25 Raisha-Alma Blouse Cassis-10511 2.jpg",

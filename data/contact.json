@@ -1,8 +1,11 @@
 {
   "title": "Contact",
+  "title_es": "Contacto",
   "intro": "Whether you're planning a wardrobe edit, an event look, or need a stylist on set, tell me a bit about the project via email or instagram and I'll get back to you within a couple of days.",
+  "intro_es": "Ya sea que estés planeando una revisión de armario, un look para un evento o necesites una estilista en un set, cuéntame un poco sobre tu proyecto por email o Instagram y te responderé en un par de días.",
   "email": "claudiajim189@gmail.com",
   "location": "Barcelona, Spain",
+  "location_es": "Barcelona, España",
   "instagram": "clauudi_18",
   "form_endpoint": ""
 }
