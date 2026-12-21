@@ -21,6 +21,68 @@ function safeUrl(u) {
   return '';
 }
 
+
+// ---------- Idioma (ES / EN) ----------
+// Cada texto del panel tiene dos campos: "title" (inglés) y "title_es" (español).
+// Si falta uno de los dos, se muestra el otro para no dejar huecos.
+const UI = {
+  en: {
+    skip: 'Skip to content', navLabel: 'Main', langLabel: 'Language',
+    nav: { home: 'Home', about: 'About', services: 'Services', work: 'Work', contact: 'Contact' },
+    pageTitle: { about: 'About', services: 'Services', work: 'Work', contact: 'Contact' },
+    servicesTitle: 'Services', rights: 'All rights reserved.',
+    servicesSoon: 'Services coming soon.', servicesErr: 'Services are being updated — please check back soon.',
+    portfolioErr: 'Portfolio is being updated — please check back soon.', portfolioBtn: 'View my full portfolio',
+    email: 'Email', basedIn: 'Based in', instagram: 'Instagram',
+    fName: 'Name', fEmail: 'Email', fMessage: 'Message', fSend: 'Send message',
+    fOk: 'Thank you! Your message has been sent.', fFail: 'Sorry, the message could not be sent. Please try again or write to ', fMe: 'me directly', fSubject: 'Message from ',
+    mq: { close: 'Close', prev: 'Previous photo', next: 'Next photo', photo: 'Photo', photosSoon: 'Photos coming soon', openPdf: 'Open PDF', svgLabel: 'Interactive mannequin: choose a section', soon: 'New work coming soon.', section: 'Section' },
+  },
+  es: {
+    skip: 'Ir al contenido', navLabel: 'Principal', langLabel: 'Idioma',
+    nav: { home: 'Inicio', about: 'Sobre mí', services: 'Servicios', work: 'Trabajos', contact: 'Contacto' },
+    pageTitle: { about: 'Sobre mí', services: 'Servicios', work: 'Trabajos', contact: 'Contacto' },
+    servicesTitle: 'Servicios', rights: 'Todos los derechos reservados.',
+    servicesSoon: 'Próximamente nuevos servicios.', servicesErr: 'Estamos actualizando los servicios. Vuelve pronto.',
+    portfolioErr: 'Estamos actualizando el portfolio. Vuelve pronto.', portfolioBtn: 'Ver mi portfolio completo',
+    email: 'Email', basedIn: 'Ubicación', instagram: 'Instagram',
+    fName: 'Nombre', fEmail: 'Email', fMessage: 'Mensaje', fSend: 'Enviar mensaje',
+    fOk: '¡Gracias! Tu mensaje ha sido enviado.', fFail: 'Lo siento, no se pudo enviar el mensaje. Inténtalo de nuevo o escribe a ', fMe: 'mí directamente', fSubject: 'Mensaje de ',
+    mq: { close: 'Cerrar', prev: 'Foto anterior', next: 'Foto siguiente', photo: 'Foto', photosSoon: 'Fotos próximamente', openPdf: 'Abrir PDF', svgLabel: 'Maniquí interactivo: elige una sección', soon: 'Próximamente nuevos trabajos.', section: 'Sección' },
+  },
+};
+
+let LANG = 'en';
+const T = () => UI[LANG];
+
+function detectLang() {
+  try {
+    const q = new URLSearchParams(location.search).get('lang');
+    if (q === 'es' || q === 'en') return q;
+  } catch (e) { /* nada */ }
+  try {
+    const saved = localStorage.getItem('lang');
+    if (saved === 'es' || saved === 'en') return saved;
+  } catch (e) { /* el navegador no deja guardar: se usa el idioma del navegador */ }
+  return /^es\b/i.test(navigator.language || '') ? 'es' : 'en';
+}
+
+// texto del idioma actual (campo "x" = inglés, "x_es" = español); si falta, usa el otro
+function tr(obj, key) {
+  if (!obj) return '';
+  const en = obj[key], es = obj[key + '_es'];
+  const v = LANG === 'es' ? (es || en) : (en || es);
+  return v == null ? '' : v;
+}
+// igual para listas (p. ej. párrafos)
+function trList(obj, key) {
+  if (!obj) return [];
+  const en = Array.isArray(obj[key]) ? obj[key] : [];
+  const es = Array.isArray(obj[key + '_es']) ? obj[key + '_es'] : [];
+  const pick = LANG === 'es' ? (es.length ? es : en) : (en.length ? en : es);
+  return pick.filter(Boolean);
+}
+
 // ---------- Marca, colores y pie ----------
 function applyTheme(theme = {}) {
   const map = {
@@ -38,7 +100,7 @@ function applyBrand(site) {
   const name = site.brand?.name || 'Claudia Jiménez';
   document.querySelectorAll('[data-brand]').forEach((el) => { el.textContent = name; });
   const footerText = $('#footer-text');
-  if (footerText && site.footer?.text) footerText.textContent = site.footer.text;
+  if (footerText) footerText.textContent = tr(site.footer, 'text') || T().rights;
   const year = $('#year');
   if (year) year.textContent = new Date().getFullYear();
 }
@@ -49,10 +111,10 @@ function renderHome(site) {
   const hero = $('#hero-img');
   if (hero) {
     if (safeUrl(h.hero_image)) hero.src = safeUrl(h.hero_image);
-    hero.alt = h.hero_alt || '';
+    hero.alt = tr(h, 'hero_alt');
   }
   const tag = $('#hero-tagline');
-  if (tag && h.tagline) tag.textContent = h.tagline;
+  if (tag && tr(h, 'tagline')) tag.textContent = tr(h, 'tagline');
   document.querySelectorAll('img[data-card]').forEach((img) => {
     const url = safeUrl(h[img.dataset.card]);
     if (url) img.src = url;
@@ -68,18 +130,19 @@ function renderAbout(site) {
   const a = site.about || {};
   const photo = $('#about-photo');
   if (photo && safeUrl(a.photo)) photo.src = safeUrl(a.photo);
-  if ($('#about-title') && a.title) $('#about-title').textContent = a.title;
-  $('#about-text').innerHTML = paragraphs(a.paragraphs);
+  if ($('#about-title') && tr(a, 'title')) $('#about-title').textContent = tr(a, 'title');
+  $('#about-text').innerHTML = paragraphs(trList(a, 'paragraphs'));
   const quote = $('#about-quote');
-  if (a.quote) { quote.textContent = a.quote; quote.hidden = false; }
-  if ($('#experience-title') && a.experience_title) $('#experience-title').textContent = a.experience_title;
+  const q = tr(a, 'quote');
+  if (q) { quote.textContent = q; quote.hidden = false; } else { quote.hidden = true; }
+  if ($('#experience-title') && tr(a, 'experience_title')) $('#experience-title').textContent = tr(a, 'experience_title');
   $('#experience-list').innerHTML = (a.experience || []).map((e) => `
     <div class="exp-item">
       <div class="exp-head">
-        <div class="role">${esc(e.role)}</div>
-        ${e.company ? `<div class="company">${esc(e.company)}</div>` : ''}
+        <div class="role">${esc(tr(e, 'role'))}</div>
+        ${tr(e, 'company') ? `<div class="company">${esc(tr(e, 'company'))}</div>` : ''}
       </div>
-      <p>${esc(e.description)}</p>
+      <p>${esc(tr(e, 'description'))}</p>
     </div>`).join('');
 }
 
@@ -92,23 +155,23 @@ const SERVICE_PLACEHOLDERS = ['work-1', 'work-2', 'work-3', 'work-4', 'work-5', 
 async function renderServices() {
   const list = $('#service-list');
   try {
-    const data = await loadJSON('data/services.json');
+    const data = DATA.services || (DATA.services = await loadJSON('data/services.json'));
     list.innerHTML = (data.items || []).map((s, i) => {
       const img = safeUrl(s.image) || SERVICE_PLACEHOLDERS[i % SERVICE_PLACEHOLDERS.length];
       return `
       <article class="service-card">
         <div class="service-photo">
-          <img src="${esc(img)}" alt="${esc(s.title)}" loading="lazy">
+          <img src="${esc(img)}" alt="${esc(tr(s, 'title'))}" loading="lazy">
           <span class="service-tag">${String(i + 1).padStart(2, '0')}</span>
         </div>
         <div class="service-body">
-          <h3>${esc(s.title)}</h3>
-          <p>${esc(s.description)}</p>
+          <h3>${esc(tr(s, 'title'))}</h3>
+          <p>${esc(tr(s, 'description'))}</p>
         </div>
       </article>`;
-    }).join('') || '<p class="empty-note">Services coming soon.</p>';
+    }).join('') || `<p class="empty-note">${esc(T().servicesSoon)}</p>`;
   } catch (e) {
-    list.innerHTML = '<p class="empty-note">Services are being updated — please check back soon.</p>';
+    list.innerHTML = `<p class="empty-note">${esc(T().servicesErr)}</p>`;
     console.error(e);
   }
 }
@@ -120,7 +183,7 @@ function renderPortfolioButton(portfolio) {
   if (!holder) return;
   const url = safeUrl(portfolio.file) || safeUrl(portfolio.link);
   if (!url) { holder.hidden = true; return; }
-  const label = String(portfolio.label || '').trim() || 'View my full portfolio';
+  const label = String(tr(portfolio, 'label') || '').trim() || T().portfolioBtn;
   holder.innerHTML = `
     <a class="pdf-btn" href="${esc(url)}" target="_blank" rel="noopener">
       <span class="pdf-btn-icon" aria-hidden="true">
@@ -137,35 +200,43 @@ async function renderWork() {
   const root = $('#mannequin');
   let data = {};
   try {
-    data = await loadJSON('data/mannequin.json');
+    data = DATA.mannequin || (DATA.mannequin = await loadJSON('data/mannequin.json'));
   } catch (e) {
-    root.innerHTML = '<p class="empty-note">Portfolio is being updated — please check back soon.</p>';
+    root.innerHTML = `<p class="empty-note">${esc(T().portfolioErr)}</p>`;
     console.error(e);
     return;
   }
-  if ($('#work-title') && data.title) $('#work-title').textContent = data.title;
-  if ($('#work-intro')) $('#work-intro').textContent = data.intro || '';
-  const sections = Array.isArray(data.sections) ? data.sections.filter((s) => s && (s.title || s.description || (s.images && s.images.length) || (s.pdfs && s.pdfs.length))) : [];
+  if ($('#work-title') && tr(data, 'title')) $('#work-title').textContent = tr(data, 'title');
+  if ($('#work-intro')) $('#work-intro').textContent = tr(data, 'intro');
+  const sections = (Array.isArray(data.sections) ? data.sections : [])
+    .filter(Boolean)
+    .map((s) => ({
+      title: tr(s, 'title'),
+      description: tr(s, 'description'),
+      images: Array.isArray(s.images) ? s.images : [],
+      pdfs: (Array.isArray(s.pdfs) ? s.pdfs : []).map((d) => ({ label: tr(d, 'label'), file: d && d.file, link: d && d.link })),
+    }))
+    .filter((s) => s.title || s.description || s.images.length || s.pdfs.length);
   if (typeof window.renderMannequin !== 'function') {
-    root.innerHTML = '<p class="empty-note">Portfolio is being updated — please check back soon.</p>';
+    root.innerHTML = `<p class="empty-note">${esc(T().portfolioErr)}</p>`;
     return;
   }
-  window.renderMannequin(root, sections, { esc, safeUrl });
+  window.renderMannequin(root, sections, { esc, safeUrl, ui: T().mq });
 }
 
 // ---------- Contact ----------
 function renderContact(site) {
   const c = site.contact || {};
-  if ($('#contact-title') && c.title) $('#contact-title').textContent = c.title;
+  if ($('#contact-title') && tr(c, 'title')) $('#contact-title').textContent = tr(c, 'title');
 
   const insta = String(c.instagram || '').replace(/^@/, '').trim();
   const rows = [];
-  if (c.email) rows.push(['Email', `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`]);
-  if (c.location) rows.push(['Based in', esc(c.location)]);
-  if (insta) rows.push(['Instagram', `<a href="https://instagram.com/${encodeURIComponent(insta)}" target="_blank" rel="noopener">@${esc(insta)}</a>`]);
+  if (c.email) rows.push([T().email, `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`]);
+  if (tr(c, 'location')) rows.push([T().basedIn, esc(tr(c, 'location'))]);
+  if (insta) rows.push([T().instagram, `<a href="https://instagram.com/${encodeURIComponent(insta)}" target="_blank" rel="noopener">@${esc(insta)}</a>`]);
   $('#contact-info').innerHTML =
     rows.map(([l, v]) => `<p class="label">${l}</p><p class="value">${v}</p>`).join('') +
-    (c.intro ? `<p>${esc(c.intro)}</p>` : '');
+    (tr(c, 'intro') ? `<p>${esc(tr(c, 'intro'))}</p>` : '');
 
   const wrap = $('#contact-form-wrap');
   const endpoint = String(c.form_endpoint || '').trim();
@@ -173,10 +244,10 @@ function renderContact(site) {
 
   wrap.innerHTML = `
     <form class="contact-form" id="contact-form">
-      <div><label for="name">Name</label><input type="text" id="name" name="name" required></div>
-      <div><label for="email">Email</label><input type="email" id="email" name="email" required></div>
-      <div><label for="message">Message</label><textarea id="message" name="message" required></textarea></div>
-      <button type="submit">Send message</button>
+      <div><label for="name">${esc(T().fName)}</label><input type="text" id="name" name="name" required></div>
+      <div><label for="email">${esc(T().fEmail)}</label><input type="email" id="email" name="email" required></div>
+      <div><label for="message">${esc(T().fMessage)}</label><textarea id="message" name="message" required></textarea></div>
+      <button type="submit">${esc(T().fSend)}</button>
       <p class="form-note" id="form-note" role="status"></p>
     </form>`;
 
@@ -195,14 +266,14 @@ function renderContact(site) {
         if (!res.ok) throw new Error(res.status);
         form.reset();
         note.className = 'form-note ok';
-        note.textContent = 'Thank you! Your message has been sent.';
+        note.textContent = T().fOk;
       } catch (err) {
         note.className = 'form-note';
-        note.textContent = 'Sorry, the message could not be sent. Please try again or write to ' + (c.email || 'me directly') + '.';
+        note.textContent = T().fFail + (c.email || T().fMe) + '.';
       }
     } else {
       // Sin servicio de formularios: abre el correo del visitante con el mensaje preparado.
-      const subject = encodeURIComponent('Message from ' + data.name);
+      const subject = encodeURIComponent(T().fSubject + data.name);
       const body = encodeURIComponent(data.message + '\n\n' + data.name + ' (' + data.email + ')');
       window.location.href = `mailto:${c.email}?subject=${subject}&body=${body}`;
     }
@@ -290,28 +361,90 @@ function applyDesignFonts(fonts = {}) {
   return Promise.race([Promise.all(pending), new Promise((r) => setTimeout(r, 2000))]);
 }
 
+// ---------- Textos fijos de la página y selector de idioma ----------
+const DATA = {};   // archivos ya cargados (para no pedirlos otra vez al cambiar de idioma)
+
+function translateChrome(page, site) {
+  const t = T();
+  document.documentElement.lang = LANG;
+  const skip = $('.skip-link'); if (skip) skip.textContent = t.skip;
+  const nav = $('nav.pills'); if (nav) nav.setAttribute('aria-label', t.navLabel);
+  const hrefKey = { 'index.html': 'home', 'about.html': 'about', 'services.html': 'services', 'work.html': 'work', 'contact.html': 'contact' };
+  document.querySelectorAll('nav.pills a').forEach((a) => {
+    const k = hrefKey[a.getAttribute('href')]; if (k) a.textContent = t.nav[k];
+  });
+  document.querySelectorAll('.card-link').forEach((a) => {
+    const k = hrefKey[a.getAttribute('href')]; const h = $('h3', a); if (k && h) h.textContent = t.nav[k];
+  });
+  if (page === 'services') { const h = $('.section-title'); if (h) h.textContent = t.servicesTitle; }
+  const brand = site.brand?.name || 'Claudia Jiménez';
+  if (page === 'home') {
+    document.title = brand + ' — ' + (LANG === 'es' ? 'Estilismo y diseño de moda' : 'Fashion Styling & Design');
+  } else if (t.pageTitle[page]) {
+    document.title = t.pageTitle[page] + ' — ' + brand;
+  }
+  const sw = $('.lang-switch');
+  if (sw) { sw.setAttribute('aria-label', t.langLabel); sw.dataset.lang = LANG; sw.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === LANG))); }
+}
+
+// Botón ES | EN arriba a la derecha (se añade solo; no hace falta tocar el HTML)
+function buildLangSwitch(onChange) {
+  const header = $('header.site-header');
+  const nav = $('nav.pills', header);
+  if (!header || !nav || $('.lang-switch', header)) return;
+  const right = document.createElement('div');
+  right.className = 'header-right';
+  nav.replaceWith(right);
+  right.appendChild(nav);
+  const sw = document.createElement('div');
+  sw.className = 'lang-switch';
+  sw.setAttribute('role', 'group');
+  sw.innerHTML = `
+    <svg class="lang-globe" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg>
+    <span class="lang-seg">
+      <span class="lang-thumb" aria-hidden="true"></span>
+      <button type="button" data-lang="es" lang="es" title="Español">ES</button>
+      <button type="button" data-lang="en" lang="en" title="English">EN</button>
+    </span>`;
+  right.appendChild(sw);
+  sw.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-lang]');
+    if (!b || b.dataset.lang === LANG) return;
+    LANG = b.dataset.lang;
+    try { localStorage.setItem('lang', LANG); } catch (err) { /* sin guardar */ }
+    onChange();
+  });
+}
+
 // ---------- Arranque ----------
 (async function init() {
   const page = document.body.dataset.page;
   try {
+    LANG = detectLang();
     const load = (n) => loadJSON('data/' + n + '.json').catch((e) => { console.error(e); return {}; });
     const [general, theme, home, about, contact, design, portfolio] = await Promise.all(
       ['general', 'theme', 'home', 'about', 'contact', 'design', 'portfolio'].map(load)
     );
     const site = {
       brand: { name: general.brand_name },
-      footer: { text: general.footer_text },
+      footer: { text: general.footer_text, text_es: general.footer_text_es },
       theme, home, about, contact,
     };
     applyTheme(site.theme);
     applyDesignColors(design, page);
-    applyBrand(site);
     const fontsReady = applyDesignFonts(design.fonts);
-    if (page === 'home') renderHome(site);
-    if (page === 'about') { renderAbout(site); renderPortfolioButton(portfolio); }
-    if (page === 'contact') renderContact(site);
-    if (page === 'services') await renderServices();
-    if (page === 'work') { renderPortfolioButton(portfolio); await renderWork(); }
+
+    const renderPage = async () => {
+      translateChrome(page, site);
+      applyBrand(site);
+      if (page === 'home') renderHome(site);
+      if (page === 'about') { renderAbout(site); renderPortfolioButton(portfolio); }
+      if (page === 'contact') renderContact(site);
+      if (page === 'services') await renderServices();
+      if (page === 'work') { renderPortfolioButton(portfolio); await renderWork(); }
+    };
+    buildLangSwitch(renderPage);
+    await renderPage();
     await fontsReady;
   } finally {
     document.documentElement.classList.remove('pending');

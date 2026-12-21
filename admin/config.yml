@@ -24,14 +24,16 @@ collections:
   - name: mannequin
     label: Portfolio (Work · maniquí)
     label_singular: Portfolio
-    description: Cada sección es un trozo del maniquí de la página Work. Al añadir o quitar secciones, el maniquí se reparte solo. Puedes ordenarlas arrastrando (la primera queda arriba a la izquierda).
+    description: Todos los textos van en inglés y en español (los dos son obligatorios). Cada sección es un trozo del maniquí de la página Work. Al añadir o quitar secciones, el maniquí se reparte solo. Puedes ordenarlas arrastrando (la primera queda arriba a la izquierda).
     files:
       - name: mannequin
         label: Maniquí y secciones
         file: data/mannequin.json
         fields:
-          - { label: "Título de la página", name: title, widget: string, default: Work }
-          - { label: "Frase de ayuda bajo el título", name: intro, widget: string, required: false, hint: "Ej.: Pasa el ratón por un trozo y haz clic para verlo." }
+          - { label: "Título de la página (English)", name: title, widget: string, default: Work }
+          - { label: "Título de la página (Español)", name: title_es, widget: string, default: Trabajos }
+          - { label: "Frase de ayuda bajo el título (English)", name: intro, widget: string, hint: "Ej.: Hover over a piece of the mannequin and click to see the project." }
+          - { label: "Frase de ayuda bajo el título (Español)", name: intro_es, widget: string, hint: "Ej.: Pasa el ratón por una pieza del maniquí y haz clic para ver el proyecto." }
           - label: Secciones del maniquí
             name: sections
             widget: list
@@ -41,8 +43,10 @@ collections:
             summary: "{{fields.title}}"
             hint: "Entre 1 y 12. Se recomienda entre 4 y 10."
             fields:
-              - { label: Título, name: title, widget: string, hint: "Se verá junto a la línea. Mejor corto: 2-3 palabras, unas 25 letras como máximo (en el popup se ve entero)." }
-              - { label: Descripción, name: description, widget: text, required: false }
+              - { label: "Título (English)", name: title, widget: string, hint: "Se verá junto a la línea. Mejor corto: 2-3 palabras, unas 25 letras como máximo (en el popup se ve entero)." }
+              - { label: "Título (Español)", name: title_es, widget: string, hint: "Lo mismo en español. Si es un nombre propio del proyecto, puedes repetirlo igual." }
+              - { label: "Descripción (English)", name: description, widget: text }
+              - { label: "Descripción (Español)", name: description_es, widget: text }
               - label: Fotos
                 name: images
                 widget: list
@@ -58,7 +62,8 @@ collections:
                 summary: "{{fields.label}}"
                 hint: "Puedes añadir uno o varios. Salen como botones dentro de la ventana de la sección."
                 fields:
-                  - { label: "Texto del botón", name: label, widget: string, required: false, hint: "Ej.: Lookbook, Dossier… Si lo dejas vacío pone «Open PDF»." }
+                  - { label: "Texto del botón (English)", name: label, widget: string, required: false, hint: "Ej.: Lookbook, Dossier… Si lo dejas vacío pone «Open PDF». Si lo rellenas, rellena también el de español." }
+                  - { label: "Texto del botón (Español)", name: label_es, widget: string, required: false, hint: "Ej.: Lookbook, Dossier… Si lo dejas vacío pone «Abrir PDF»." }
                   - { label: "Archivo PDF", name: file, widget: file, required: false, hint: "Sube el PDF aquí. Si pesa mucho (más de 25 MB), mejor usa el enlace de abajo." }
                   - { label: "O enlace a un PDF (Drive, Dropbox…)", name: link, widget: string, required: false, hint: "Opcional. Solo se usa si no subes archivo." }
 
@@ -71,7 +76,8 @@ collections:
         label: Portfolio en PDF
         file: data/portfolio.json
         fields:
-          - { label: "Texto del botón", name: label, widget: string, required: false, default: "View my full portfolio" }
+          - { label: "Texto del botón (English)", name: label, widget: string, default: "View my full portfolio" }
+          - { label: "Texto del botón (Español)", name: label_es, widget: string, default: "Ver mi portfolio completo" }
           - { label: "Archivo PDF del portfolio", name: file, widget: file, required: false, hint: "Sube aquí el PDF. Si pesa más de 25 MB, comprímelo (por ejemplo en ilovepdf.com → Comprimir PDF) o usa el enlace de abajo." }
           - { label: "O enlace al PDF (Drive, Dropbox…)", name: link, widget: string, required: false, hint: "Opcional. Solo se usa si no subes archivo. En Drive: Compartir → «Cualquiera con el enlace»." }
 
@@ -90,8 +96,10 @@ collections:
             label_singular: Servicio
             summary: "{{fields.title}}"
             fields:
-              - { label: Título, name: title, widget: string }
-              - { label: Descripción, name: description, widget: text }
+              - { label: "Título (English)", name: title, widget: string }
+              - { label: "Título (Español)", name: title_es, widget: string }
+              - { label: "Descripción (English)", name: description, widget: text }
+              - { label: "Descripción (Español)", name: description_es, widget: text }
               - { label: "Foto (opcional)", name: image, widget: image, required: false, hint: "Mejor horizontal (formato 4:3). Si no pones foto, se ve una imagen de muestra." }
 
   # ---------------------------------------------------------- INICIO
@@ -104,8 +112,10 @@ collections:
         file: data/home.json
         fields:
           - { label: Foto grande, name: hero_image, widget: image, hint: "Mejor horizontal (formato 16:9)." }
-          - { label: Descripción de la foto (para accesibilidad), name: hero_alt, widget: string, required: false }
-          - { label: Frase sobre la foto, name: tagline, widget: string }
+          - { label: "Descripción de la foto, para accesibilidad (English)", name: hero_alt, widget: string }
+          - { label: "Descripción de la foto, para accesibilidad (Español)", name: hero_alt_es, widget: string }
+          - { label: "Frase sobre la foto (English)", name: tagline, widget: string }
+          - { label: "Frase sobre la foto (Español)", name: tagline_es, widget: string }
           - { label: Foto de About, name: card_about, widget: image }
           - { label: Foto de Services, name: card_services, widget: image }
           - { label: Foto de Work, name: card_work, widget: image }
@@ -120,24 +130,37 @@ collections:
         label: Página About
         file: data/about.json
         fields:
-          - { label: Título grande, name: title, widget: string }
+          - { label: "Título grande (English)", name: title, widget: string }
+          - { label: "Título grande (Español)", name: title_es, widget: string }
           - { label: Tu foto, name: photo, widget: image, hint: "Mejor vertical." }
-          - label: Texto de presentación
+          - label: "Texto de presentación (English)"
             name: paragraphs
             widget: list
+            min: 1
             hint: "Cada elemento es un párrafo. Puedes añadir, borrar o reordenar."
             field: { label: Párrafo, name: paragraph, widget: text }
-          - { label: Frase destacada, name: quote, widget: text, required: false }
-          - { label: Título de la sección de experiencia, name: experience_title, widget: string }
+          - label: "Texto de presentación (Español)"
+            name: paragraphs_es
+            widget: list
+            min: 1
+            hint: "El mismo texto en español, con los mismos párrafos y en el mismo orden."
+            field: { label: Párrafo, name: paragraph, widget: text }
+          - { label: "Frase destacada (English)", name: quote, widget: text }
+          - { label: "Frase destacada (Español)", name: quote_es, widget: text }
+          - { label: "Título de la sección de experiencia (English)", name: experience_title, widget: string }
+          - { label: "Título de la sección de experiencia (Español)", name: experience_title_es, widget: string }
           - label: Experiencia
             name: experience
             widget: list
             label_singular: Experiencia
             summary: "{{fields.role}} — {{fields.company}}"
             fields:
-              - { label: Puesto, name: role, widget: string }
-              - { label: Empresa (opcional), name: company, widget: string, required: false }
-              - { label: Descripción, name: description, widget: text }
+              - { label: "Puesto (English)", name: role, widget: string }
+              - { label: "Puesto (Español)", name: role_es, widget: string }
+              - { label: "Empresa, opcional (English)", name: company, widget: string, required: false, hint: "Si lo rellenas, rellena también el de español (puede ser igual)." }
+              - { label: "Empresa, opcional (Español)", name: company_es, widget: string, required: false }
+              - { label: "Descripción (English)", name: description, widget: text }
+              - { label: "Descripción (Español)", name: description_es, widget: text }
 
   # ---------------------------------------------------------- CONTACTO
   - name: contact
@@ -148,10 +171,13 @@ collections:
         label: Página Contact
         file: data/contact.json
         fields:
-          - { label: Título, name: title, widget: string }
-          - { label: Texto de bienvenida, name: intro, widget: text, required: false }
+          - { label: "Título (English)", name: title, widget: string }
+          - { label: "Título (Español)", name: title_es, widget: string }
+          - { label: "Texto de bienvenida (English)", name: intro, widget: text }
+          - { label: "Texto de bienvenida (Español)", name: intro_es, widget: text }
           - { label: Email, name: email, widget: string, required: false, hint: "Aparece en la web y recibe los mensajes del formulario." }
-          - { label: Ciudad, name: location, widget: string, required: false }
+          - { label: "Ciudad (English)", name: location, widget: string }
+          - { label: "Ciudad (Español)", name: location_es, widget: string }
           - { label: Instagram (sin @), name: instagram, widget: string, required: false }
           - { label: Enlace del servicio de formulario (avanzado), name: form_endpoint, widget: string, required: false, hint: "Déjalo vacío para que el formulario abra el correo del visitante. Con Formspree u otro servicio, pega aquí su enlace." }
 
@@ -164,7 +190,8 @@ collections:
         file: data/general.json
         fields:
           - { label: Nombre (logo y pie), name: brand_name, widget: string }
-          - { label: Texto del pie de página, name: footer_text, widget: string, required: false }
+          - { label: "Texto del pie de página (English)", name: footer_text, widget: string }
+          - { label: "Texto del pie de página (Español)", name: footer_text_es, widget: string }
 
   # ---------------------------------------------------------- COLORES
   - name: theme

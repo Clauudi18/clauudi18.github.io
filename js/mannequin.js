@@ -191,11 +191,12 @@
   // ---------- Ventana emergente ----------
   function buildDialog(root, helpers) {
     const { esc, safeUrl } = helpers;
+    const U = (k, d) => (helpers.ui && helpers.ui[k]) || d;
     const dlg = document.createElement('dialog');
     dlg.className = 'mq-dialog';
     dlg.setAttribute('aria-labelledby', 'mq-dlg-title');
     dlg.innerHTML = `
-      <button type="button" class="mq-close" aria-label="Close">&times;</button>
+      <button type="button" class="mq-close" aria-label="${esc(U('close', 'Close'))}">&times;</button>
       <div class="mq-dlg-body">
         <div class="mq-gallery" id="mq-gallery"></div>
         <div class="mq-dlg-text">
@@ -212,17 +213,17 @@
 
     function drawGallery() {
       if (!imgs.length) {
-        gal.innerHTML = '<div class="mq-gal-empty"><span>Photos coming soon</span></div>';
+        gal.innerHTML = `<div class="mq-gal-empty"><span>${esc(U('photosSoon', 'Photos coming soon'))}</span></div>`;
         return;
       }
       const multi = imgs.length > 1;
       gal.innerHTML = `
         <div class="mq-main">
           <img src="${esc(safeUrl(imgs[idx]))}" alt="">
-          ${multi ? '<button type="button" class="mq-nav mq-prev" aria-label="Previous photo">&#10094;</button><button type="button" class="mq-nav mq-next" aria-label="Next photo">&#10095;</button>' : ''}
+          ${multi ? `<button type="button" class="mq-nav mq-prev" aria-label="${esc(U('prev', 'Previous photo'))}">&#10094;</button><button type="button" class="mq-nav mq-next" aria-label="${esc(U('next', 'Next photo'))}">&#10095;</button>` : ''}
         </div>
         ${multi ? `<div class="mq-thumbs">${imgs.map((u, i) =>
-          `<button type="button" class="${i === idx ? 'on' : ''}" data-i="${i}" aria-label="Photo ${i + 1}"><img src="${esc(safeUrl(u))}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}`;
+          `<button type="button" class="${i === idx ? 'on' : ''}" data-i="${i}" aria-label="${esc(U('photo', 'Photo'))} ${i + 1}"><img src="${esc(safeUrl(u))}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}`;
     }
     // Enlaces a PDF de la sección (cada uno: {label, file, link})
     const docs = dlg.querySelector('#mq-docs');
@@ -235,7 +236,7 @@
       docs.innerHTML = items.map((d, k) => `
         <a class="mq-doc" href="${esc(d.url)}" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
-          <span>${esc(d.label || (items.length > 1 ? 'Open PDF ' + (k + 1) : 'Open PDF'))}</span>
+          <span>${esc(d.label || (items.length > 1 ? U('openPdf', 'Open PDF') + ' ' + (k + 1) : U('openPdf', 'Open PDF')))}</span>
         </a>`).join('');
     }
     const go = (d) => { if (imgs.length > 1) { idx = (idx + d + imgs.length) % imgs.length; drawGallery(); } };
@@ -271,9 +272,11 @@
   // ---------- Principal ----------
   window.renderMannequin = function (root, sections, helpers) {
     const { esc } = helpers;
+    const U = (k, d) => (helpers.ui && helpers.ui[k]) || d;
+    if (window.__mqOff) { window.__mqOff(); window.__mqOff = null; }
     root.innerHTML = '';
     const n = sections.length;
-    if (!n) { root.innerHTML = '<p class="empty-note">New work coming soon.</p>'; return; }
+    if (!n) { root.innerHTML = `<p class="empty-note">${esc(U('soon', 'New work coming soon.'))}</p>`; return; }
 
     const ctx = document.createElement('canvas').getContext('2d');
     const silD = silhouettePath();
@@ -333,7 +336,7 @@
 
     // ----- SVG -----
     const WIDE = '-24 10 1048 870', NARROW = '338 10 324 870';
-    const svg = svgEl('svg', { class: 'mq-svg', viewBox: WIDE, role: 'group', 'aria-label': 'Interactive mannequin: choose a section' });
+    const svg = svgEl('svg', { class: 'mq-svg', viewBox: WIDE, role: 'group', 'aria-label': U('svgLabel', 'Interactive mannequin: choose a section') });
     const defs = svgEl('defs', {}, svg);
     svgEl('path', { id: 'mq-sil', d: silD }, defs);
     const clip = svgEl('clipPath', { id: 'mq-clip' }, defs);
@@ -358,7 +361,7 @@
     cells.forEach((c) => {
       const g = svgEl('g', {
         class: 'mq-piece', 'data-i': c.i, tabindex: 0, role: 'button',
-        'aria-label': sections[c.i].title || `Section ${c.i + 1}`,
+        'aria-label': sections[c.i].title || `${U('section', 'Section')} ${c.i + 1}`,
         style: `--d:${c.i * 70}ms`,
       }, hit);
       svgEl('path', { d: c.d, class: 'mq-fill' }, g);
@@ -437,7 +440,7 @@
       if ((k + (dir < 0 ? 0 : 2)) % 2 === 0) svgEl('circle', { class: 'mq-ring', cx: f1(ax), cy: f1(ay), r: 10 }, g);
       svgEl('circle', { class: 'mq-dot', cx: f1(ax), cy: f1(ay), r: f1(4 + w * 0.8) }, g);
       const tag = svgEl('g', { class: 'mq-tag' }, g);
-      const lines = wrap(sec.title || `Section ${c.i + 1}`, 13, 2);
+      const lines = wrap(sec.title || `${U('section', 'Section')} ${c.i + 1}`, 13, 2);
       const t = svgEl('text', { class: 'mq-text', x: cx2 + dir * 12, y: f1(ly + 9 - (lines.length - 1) * 15), 'text-anchor': dir < 0 ? 'end' : 'start' }, tag);
       lines.forEach((ln, k) => {
         const ts = svgEl('tspan', { x: cx2 + dir * 12, dy: k ? 30 : 0 }, t);
@@ -467,7 +470,7 @@
     const list = document.createElement('ol');
     list.className = 'mq-list';
     list.innerHTML = sections.map((s, i) =>
-      `<li><button type="button" data-i="${i}"><span class="mq-li-n">${String(i + 1).padStart(2, '0')}</span>${esc(s.title || 'Section ' + (i + 1))}</button></li>`).join('');
+      `<li><button type="button" data-i="${i}"><span class="mq-li-n">${String(i + 1).padStart(2, '0')}</span>${esc(s.title || U('section', 'Section') + ' ' + (i + 1))}</button></li>`).join('');
     root.appendChild(list);
 
     const dialog = buildDialog(root, helpers);
@@ -511,5 +514,7 @@
     };
     fit();
     if (mq.addEventListener) mq.addEventListener('change', fit); else mq.addListener(fit);
+    // al repintar (cambio de idioma) se retira el aviso anterior para que no se acumulen
+    window.__mqOff = () => { if (mq.removeEventListener) mq.removeEventListener('change', fit); else mq.removeListener(fit); };
   };
 })();

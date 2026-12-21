@@ -758,3 +758,41 @@ footer .footer-meta {
 .mq-doc:hover { transform: translateY(-2px); background: var(--rose); }
 .mq-doc:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 .mq-nav { width: 44px; height: 44px; font-size: 17px; box-shadow: 0 3px 10px rgba(58, 17, 25, 0.3); }
+
+/* ============================================================
+   Selector de idioma ES | EN (arriba a la derecha)
+   ============================================================ */
+.header-right { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: flex-end; }
+.lang-switch {
+  display: inline-flex; align-items: center; gap: 8px; padding: 3px 4px 3px 12px; border-radius: 999px;
+  border: 1.5px solid var(--c-menu-border, var(--tan-deep)); color: var(--c-menu, var(--olive));
+  background: color-mix(in srgb, var(--bg-page, var(--cream)) 60%, white);
+  box-shadow: 0 6px 16px -10px rgba(58, 17, 25, 0.5);
+}
+.lang-globe { flex: none; opacity: 0.85; }
+.lang-seg { position: relative; display: inline-flex; }
+.lang-seg button {
+  position: relative; z-index: 1; min-width: 46px; padding: 8px 12px; border: 0; background: none; cursor: pointer;
+  font-family: var(--font-label); font-weight: 700; font-size: 0.72rem; letter-spacing: 0.09em; color: var(--c-menu, var(--olive));
+  border-radius: 999px; transition: color 0.25s ease;
+}
+.lang-seg button:hover { color: var(--burgundy); }
+.lang-seg button[aria-pressed="true"] { color: var(--c-menu-active-text, #fff); }
+.lang-thumb {
+  position: absolute; top: 0; bottom: 0; left: 0; width: 50%; border-radius: 999px;
+  background: var(--c-menu-active-bg, var(--tan));
+  box-shadow: 0 3px 8px -3px rgba(58, 17, 25, 0.55);
+  transition: transform 0.32s cubic-bezier(.3, .8, .3, 1.15);
+}
+.lang-switch[data-lang="en"] .lang-thumb { transform: translateX(100%); }
+.lang-seg button:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+@media (max-width: 560px) {
+  header.site-header { position: relative; }
+  .header-right { width: 100%; justify-content: flex-start; }
+  .lang-switch { position: absolute; top: 20px; right: 22px; padding-left: 10px; }
+  .lang-globe { display: none; }
+  .lang-seg button { min-width: 40px; padding: 7px 10px; }
+  .logo { font-size: 2.3rem; }
+}
+@media (prefers-reduced-motion: reduce) { .lang-thumb { transition: none; } }
+@media (max-width: 420px) { .logo { font-size: 2.05rem; } }
